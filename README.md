@@ -9,6 +9,15 @@ selon l'assureur, la franchise, le modèle et la classe d'âge, et montrant leur
 
 **🔗 Tableau de bord interactif (FR/TR) : <https://analyse-primes-assurance-maladie.streamlit.app/>**
 
+## Aperçu
+
+| Vue d'ensemble | Assureurs |
+|---|---|
+| ![Vue d'ensemble](outputs/screenshots/panel_fr_vue_ensemble.png) | ![Assureurs](outputs/screenshots/panel_fr_assureurs.png) |
+| ![Franchise et calculateur](outputs/screenshots/panel_fr_franchise.png) | ![Mobile](outputs/screenshots/panel_fr_mobile.png) |
+
+*Hébergement gratuit : le premier chargement peut prendre quelques secondes si l'application était en veille.*
+
 ## Questions
 
 1. Quelle est la différence entre les assureurs ?

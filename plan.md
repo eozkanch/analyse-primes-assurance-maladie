@@ -200,7 +200,7 @@ Cenevre'de sağlık sigortası primi karşılaştırması/   (GitHub: analyse-pr
 ### N. Test
 - [x] Yerelde çalıştır: `streamlit run app/app.py`
 - [x] Tüm filtre kombinasyonlarını dene (boş sonuç çıkarsa "veri yok" mesajı göster)
-- [ ] Mobil ekran görünümünü kontrol et (Streamlit duyarlı arayüz kullanıyor; gerçek telefonda henüz denenmedi)
+- [x] Mobil ekran görünümünü kontrol et (390 px emülasyonla yapıldı; kenar çubuğu açık başlıyordu, `auto` ile düzeltildi; gerçek telefon sizde)
 - [x] Her iki dilde de metin, grafik başlığı ve uyarıların tam çevrildiğini kontrol et
 - [x] Hata ve uyarıları temizle (terminal çıktısına bak)
 
@@ -213,7 +213,7 @@ Cenevre'de sağlık sigortası primi karşılaştırması/   (GitHub: analyse-pr
 
 ### P. Cilalama ve paylaşım
 - [x] README'ye canlı panel bağlantısı ekle (iki README'de)
-- [ ] README'ye panel ekran görüntüsü ekle (görüntüyü sizin almanız gerek, ben tarayıcıyı açamıyorum)
+- [x] README'ye panel ekran görüntüsü ekle (5 görüntü `outputs/screenshots/`, iki README'de)
 - [ ] GitHub depo sayfasında "Website" alanına panel linkini yaz
 - [ ] LinkedIn'de kısa bir paylaşım yaz ve CV/profile projeyi ekle
 - [ ] Küçük bir demo GIF/ekran görüntüsü kaydet (isteğe bağlı)

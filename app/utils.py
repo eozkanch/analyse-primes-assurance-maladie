@@ -109,3 +109,95 @@ T = {
         "coverage": "Veri: {y0}–{y1} yılları · BAG kaynağının son güncellemesi: {upd} · liste primleri; prim indirimi ve tamamlayıcı sigorta yok.",
     },
 }
+
+
+# ---- UX rehberi (UX_STREAMLIT.md) ile eklenen metinler ve yardımcılar
+GITHUB = "https://github.com/eozkanch/analyse-primes-assurance-maladie"
+ACCENT, NEUTRAL = "#C8102E", "#5B7C99"  # tek vurgu rengi + nötr ton
+
+
+def chf(x: float, ondalik: int = 0) -> str:
+    """İsviçre biçimi: 1'234 veya 1'234.5"""
+    return f"{x:,.{ondalik}f}".replace(",", "'")
+
+
+TX = {
+    "fr": {
+        "tagline": "Primes LAMal à Genève : comparaison par assureur, franchise et modèle.",
+        "tab_overview": "Vue d'ensemble", "tab_insurers": "Assureurs", "tab_trend": "Évolution",
+        "tab_franchise": "Franchise & calculateur", "tab_method": "Méthode & à propos",
+        "reset": "Réinitialiser les filtres",
+        "help_age": "Adulte : 26 ans et plus. Jeune adulte : 19–25 ans. Enfant : jusqu'à 18 ans (prime « K1 », sans rabais fratrie).",
+        "help_acc": "Avec ou sans couverture des accidents dans l'assurance de base.",
+        "help_fr": "Franchise : montant annuel que vous payez vous-même avant que l'assurance rembourse. Plus elle est haute, plus la prime est basse. "
+                   "Adultes : 300–2500 CHF ; enfants : 0–600 CHF.",
+        "help_model": "Standard : libre choix du médecin. Praxis/HMO/médecin de famille : premier recours imposé. Télémédecine : appel avant consultation. "
+                      "Flex : modèles flexibles. Les catégories ont changé en 2027.",
+        "help_insurers": "Décochez des assureurs pour les exclure de tous les graphiques.",
+        "legend_cheapest": "Offre la moins chère", "legend_others": "Autres offres",
+        "hover_premium": "CHF/mois",
+        "c_insurer": "Entre l'offre la moins chère et la plus chère de cette sélection : **{d} CHF/mois** (≈ {y} CHF/an).",
+        "c_trend": "Prime moyenne : **{a} CHF** en {y0} → **{b} CHF** en {y1} (**{p:+.1f} %**).",
+        "c_franchise": "Passer de la franchise {lo} à {hi} CHF baisse la prime moyenne de **{p:.0f} %** ({d} CHF/mois).",
+        "heat_title": "Prime la plus basse par assureur et franchise (CHF/mois)",
+        "heat_none": "Pas assez de franchises dans la sélection pour une carte thermique.",
+        "spend": "Frais de santé annuels estimés (CHF)",
+        "spend_help": "Total que vous pensez dépenser en soins remboursables sur une année (hors primes).",
+        "tbl_cost": "Coût annuel estimé selon la franchise",
+        "col_fr": "Franchise", "col_prem_y": "Primes / an", "col_oop": "À payer de sa poche", "col_total": "Total estimé",
+        "best": "Pour {s} CHF de frais par an, la franchise la plus avantageuse est **{f} CHF** (total estimé : {t} CHF/an).",
+        "estimate": "Estimation indicative, pas une prévision.",
+        "method_title": "Méthode, limites et données",
+        "method_md": (
+            "- **Données :** primes de catalogue de l'assurance de base (LAMal) du canton de Genève, publiées par l'OFSP, années de prime 2019–2027.\n"
+            "- **Sélection :** les chiffres suivent les filtres de la barre latérale. Pour les enfants, seule la prime sans rabais (K1) est utilisée.\n"
+            "- **Franchise et quote-part :** après la franchise, 10 % des frais restent à votre charge, au maximum 700 CHF/an (adulte) ou 350 CHF/an (enfant).\n"
+            "- **Classification des modèles :** l'OFSP a changé les catégories en 2027 (HMO/médecin de famille/autre → praxis/flex/télémédecine) ; "
+            "les comparaisons entre 2027 et les années précédentes sont approximatives.\n"
+            "- **Limites :** uniquement des primes de catalogue ; ni état de santé personnel, ni subsides, ni assurances complémentaires, ni qualité des prestations.\n"
+            "- **Pas de collecte de données personnelles** dans ce tableau de bord."),
+        "about_title": "À propos",
+        "about_md": "Projet d'analyse de données ouvert. Code, notebooks et méthode : [GitHub]({gh}). Auteur : [eozkanch](https://github.com/eozkanch).",
+        "first_load": "Le premier chargement peut prendre quelques secondes (hébergement gratuit).",
+    },
+    "tr": {
+        "tagline": "Cenevre'de LAMal primleri: şirket, franchise ve modele göre karşılaştırma.",
+        "tab_overview": "Genel görünüm", "tab_insurers": "Şirketler", "tab_trend": "Yıllık trend",
+        "tab_franchise": "Franchise ve hesaplayıcı", "tab_method": "Yöntem ve hakkında",
+        "reset": "Filtreleri sıfırla",
+        "help_age": "Yetişkin: 26 yaş ve üzeri. Genç yetişkin: 19–25 yaş. Çocuk: 18 yaşına kadar (kardeş indirimi olmayan \"K1\" primi).",
+        "help_acc": "Temel sigortada kaza kapsamı dahil mi, hariç mi.",
+        "help_fr": "Franchise: sigorta ödemeye başlamadan önce yıllık olarak kendi cebinizden ödediğiniz tutar. Ne kadar yüksekse prim o kadar düşük. "
+                   "Yetişkin: 300–2500 CHF; çocuk: 0–600 CHF.",
+        "help_model": "Standart: serbest doktor seçimi. Praxis/HMO/aile doktoru: önce belirli doktora gidilir. Telmed: muayeneden önce telefon. "
+                      "Flex: esnek modeller. Kategoriler 2027'de değişti.",
+        "help_insurers": "Bir şirketin işaretini kaldırırsanız tüm grafiklerden çıkar.",
+        "legend_cheapest": "En ucuz teklif", "legend_others": "Diğer teklifler",
+        "hover_premium": "CHF/ay",
+        "c_insurer": "Bu seçimde en ucuz ile en pahalı teklif arasındaki fark: **{d} CHF/ay** (≈ {y} CHF/yıl).",
+        "c_trend": "Ortalama prim: {y0}'de **{a} CHF** → {y1}'de **{b} CHF** (**{p:+.1f} %**).",
+        "c_franchise": "Franchise'ı {lo}'dan {hi} CHF'ye çıkarmak ortalama primi **%{p:.0f}** düşürür ({d} CHF/ay).",
+        "heat_title": "Şirket ve franchise'a göre en düşük prim (CHF/ay)",
+        "heat_none": "Isı haritası için seçimde yeterli franchise yok.",
+        "spend": "Tahmini yıllık sağlık harcaması (CHF)",
+        "spend_help": "Bir yılda geri ödenebilir sağlık hizmetlerine harcayacağınızı düşündüğünüz toplam tutar (primler hariç).",
+        "tbl_cost": "Franchise'a göre tahmini yıllık maliyet",
+        "col_fr": "Franchise", "col_prem_y": "Prim / yıl", "col_oop": "Cepten ödeme", "col_total": "Tahmini toplam",
+        "best": "Yıllık {s} CHF harcamada en avantajlı franchise **{f} CHF** (tahmini toplam: {t} CHF/yıl).",
+        "estimate": "Tahmindir, öngörü değildir.",
+        "method_title": "Yöntem, sınırlamalar ve veri",
+        "method_md": (
+            "- **Veri:** BAG/OFSP'nin yayımladığı Cenevre kantonu temel sigorta (LAMal) liste primleri, 2019–2027 prim yılları.\n"
+            "- **Seçim:** rakamlar kenar çubuğundaki filtrelere göre değişir. Çocuklar için yalnızca indirimsiz prim (K1) kullanılır.\n"
+            "- **Franchise ve katılım payı:** franchise'tan sonra masrafın %10'u sizde kalır; yıllık en fazla 700 CHF (yetişkin) veya 350 CHF (çocuk).\n"
+            "- **Model sınıflandırması:** BAG kategorileri 2027'de değiştirdi (HMO/aile doktoru/diğer → praxis/flex/telmed); "
+            "2027 ile önceki yılların karşılaştırması yaklaşıktır.\n"
+            "- **Sınırlamalar:** yalnızca liste primleri; kişisel sağlık durumu, prim indirimi (sübvansiyon), tamamlayıcı sigorta ve hizmet kalitesi yok.\n"
+            "- **Bu panel kişisel veri toplamaz.**"),
+        "about_title": "Hakkında",
+        "about_md": "Açık bir veri analizi projesi. Kod, notebook'lar ve yöntem: [GitHub]({gh}). Yazar: [eozkanch](https://github.com/eozkanch).",
+        "first_load": "İlk açılış birkaç saniye sürebilir (ücretsiz barındırma).",
+    },
+}
+for _l in T:
+    T[_l].update(TX[_l])

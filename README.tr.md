@@ -9,6 +9,15 @@ karşılaştıran, yıllar içindeki değişimi gösteren bir veri analizi proje
 
 **🔗 Etkileşimli panel (FR/TR): <https://analyse-primes-assurance-maladie.streamlit.app/>**
 
+## Önizleme
+
+| Genel görünüm (FR) | Yıllık trend (TR) |
+|---|---|
+| ![Genel görünüm](outputs/screenshots/panel_fr_vue_ensemble.png) | ![Yıllık trend](outputs/screenshots/panel_tr_trend.png) |
+| ![Franchise ve hesaplayıcı](outputs/screenshots/panel_fr_franchise.png) | ![Mobil](outputs/screenshots/panel_fr_mobile.png) |
+
+*Ücretsiz barındırma: uygulama uykudaysa ilk açılış birkaç saniye sürebilir.*
+
 ## Sorular
 
 1. Şirketler arasında ne kadar fark var?
