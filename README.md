@@ -36,13 +36,13 @@ Sauf mention contraire : **adulte (26+), couverture accidents incluse, prime men
 
 | | |
 |---|---|
-| ![Prime par assureur](outputs/figures/01_sirketlere_gore_prim.png) | ![Évolution annuelle](outputs/figures/02_yillara_gore_trend.png) |
-| ![Effet de la franchise](outputs/figures/03_franchise_etkisi.png) | ![Seuil de rentabilité](outputs/figures/04_franchise_basabas.png) |
-| ![Écart entre modèles](outputs/figures/05_model_farki.png) | ![Classes d'âge](outputs/figures/06_yas_siniflari.png) |
+| ![Prime par assureur](outputs/figures/fr/01_sirketlere_gore_prim.png) | ![Évolution annuelle](outputs/figures/fr/02_yillara_gore_trend.png) |
+| ![Effet de la franchise](outputs/figures/fr/03_franchise_etkisi.png) | ![Seuil de rentabilité](outputs/figures/fr/04_franchise_basabas.png) |
+| ![Écart entre modèles](outputs/figures/fr/05_model_farki.png) | ![Classes d'âge](outputs/figures/fr/06_yas_siniflari.png) |
 
-![Carte thermique](outputs/figures/07_isi_haritasi.png)
+![Carte thermique](outputs/figures/fr/07_isi_haritasi.png)
 
-*(Les titres et axes des graphiques sont en turc.)*
+*(Versions turques des graphiques : [README.tr.md](README.tr.md).)*
 
 ## Limites
 
@@ -72,6 +72,7 @@ pip install -r requirements.txt
 python src/indir.py          # télécharge les données brutes (≈240 Mo, 2019-2027)
 python src/temizle.py        # génère data/processed/ge_primler.csv
 jupyter lab                  # exécuter dans l'ordre les notebooks 01, 02, 03
+# graphiques en français : NB_LANG=fr jupyter nbconvert --to notebook --execute --output-dir /tmp notebooks/03_analiz_gorsellestirme.ipynb
 ```
 
 `src/temizle.py` lit les noms des assureurs dans `data/raw/liste_assureurs_2024-10-01.pdf` (présent dans le dépôt).
@@ -88,8 +89,9 @@ jupyter lab                  # exécuter dans l'ordre les notebooks 01, 02, 03
 ├── notebooks/        # 01_veri_inceleme, 02_temizleme, 03_analiz_gorsellestirme
 ├── src/
 │   ├── indir.py      # téléchargement
-│   └── temizle.py    # fonctions de nettoyage
-└── outputs/figures/  # graphiques du README
+│   ├── temizle.py    # fonctions de nettoyage
+│   └── etiketler.py  # libellés des graphiques (TR/FR)
+└── outputs/figures/  # graphiques (turc) ; fr/ = version française
 ```
 
 ## Colonnes des données nettoyées (`ge_primler.csv`)

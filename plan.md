@@ -5,6 +5,8 @@
 > değişimi göstermek; sonucu GitHub'da portföy projesi olarak yayınlamak.
 >
 > **Not:** Bu proje bir analiz çalışmasıdır, finansal veya sigorta tavsiyesi değildir.
+>
+> **Dil ilkesi:** Proje çıktıları **iki dilli (Fransızca + Türkçe)** olur: README, grafikler, panel. Bu plan dosyası yalnızca Türkçedir. Veri kaynağı Almanca/Fransızca olduğu için Fransızca öncelikli, Türkçe ikinci dildir.
 
 ---
 
@@ -18,28 +20,34 @@
 | Ortam | **Jupyter Notebook** (VS Code veya JupyterLab) | Adım adım analiz ve anlatım |
 | Sürüm kontrolü | **Git + GitHub** | Portföy olarak yayınlama |
 | Paket yönetimi | **venv** + `requirements.txt` | Tekrarlanabilir kurulum |
+| PDF okuma | **pypdf** | BAG şirket listesinden şirket adlarını almak |
 | (İsteğe bağlı) Panel | **Streamlit** | Etkileşimli web arayüzü |
 | (İsteğe bağlı) Harita | **geopandas / folium** | Bölge (prime region) haritası |
 
 ## 2. Klasör yapısı
 
 ```
-geneve-saglik-sigortasi/
-├── README.md
-├── PLAN.md
+Cenevre'de sağlık sigortası primi karşılaştırması/   (GitHub: analyse-primes-assurance-maladie)
+├── README.md            # Fransızca
+├── README.tr.md         # Türkçe
+├── plan.md              # bu dosya (yalnızca Türkçe)
 ├── requirements.txt
 ├── .gitignore
 ├── data/
-│   ├── raw/          # indirilen ham dosyalar (değiştirme)
-│   └── processed/    # temizlenmiş veri
+│   ├── raw/             # ham dosyalar (büyük CSV'ler git'te yok, src/indir.py ile iner)
+│   └── processed/       # ge_primler.csv (temiz veri)
 ├── notebooks/
 │   ├── 01_veri_inceleme.ipynb
 │   ├── 02_temizleme.ipynb
 │   └── 03_analiz_gorsellestirme.ipynb
 ├── src/
-│   └── temizle.py    # tekrar kullanılan fonksiyonlar
-└── outputs/
-    └── figures/      # kaydedilen grafikler (README'de kullanılacak)
+│   ├── indir.py         # veri indirme (CKAN API)
+│   ├── temizle.py       # temizleme fonksiyonları
+│   └── etiketler.py     # grafik etiketleri (TR/FR sözlüğü)
+├── outputs/
+│   └── figures/         # Türkçe grafikler
+│       └── fr/          # Fransızca grafikler
+└── app/                 # Aşama 2: Streamlit paneli (henüz yok)
 ```
 
 ## 3. Yapılacaklar
@@ -102,6 +110,24 @@ geneve-saglik-sigortasi/
 - [ ] Depo açıklaması ve etiketler (topics): `data-analysis`, `python`, `switzerland`, `open-data`
 - [ ] LinkedIn'de kısa bir paylaşım ve CV'ye proje linki ekle
 
+### H2. İki dillilik (FR + TR)
+- [x] README'yi iki dilde yaz (`README.md` Fransızca, `README.tr.md` Türkçe, üstte dil geçiş bağlantısı)
+- [x] Grafikleri Fransızca da üret (`outputs/figures/fr/`)
+- [x] Notebook 03'e dil seçeneği ekle (`NB_LANG=fr`, etiketler `src/etiketler.py` içinde; tek kod, çift bakım yok)
+- [ ] Notebook açıklama metinlerinin Fransızca sürümünü ekle (veya her notebook'a kısa FR özet)
+- [ ] Depo açıklamasını (About) Fransızca ve Türkçe yaz
+
+### H3. Bilinen eksikler ve iyileştirmeler
+- [ ] Kod için lisans seç ve `LICENSE` dosyası ekle (veri lisansı ayrı; README'de belirtildi)
+- [ ] `requirements.txt` çok uzun (111 satır, `pip freeze`). Sadece doğrudan bağımlılıkları içeren sade bir dosya yap
+- [ ] `src/temizle.py` için küçük testler (model eşleme, franchise ayrıştırma, mükerrer kontrolü)
+- [ ] Adı bulunamayan eski şirketleri (BAG-xxx) güncel BAG listesiyle eşle (2026 listesi otomatik indirmede engellendi, elle indir)
+- [ ] Şirketleri müşteri sayısına göre ağırlıklandır (`Versichertenbestand_CH.csv`), ağırlıklı ve ağırlıksız ortalamayı karşılaştır
+- [ ] Çocuk alt gruplarının (K1–K5) anlamını BAG kaynağından doğrula ve README'ye yaz
+- [ ] Başabaş analizindeki yasal varsayımları (katılım payı %10, tavan yetişkin 700 / çocuk 350 CHF) resmi kaynaktan doğrula
+- [ ] 2027 model sınıflandırması ile eski sınıflandırma arasında bir eşleme tablosu hazırla (ör. PRAXIS ≈ HMO + aile doktoru) ve sınırlamalarını yaz
+- [ ] Notebook çıktılarını temizleyip yeniden çalıştır (git diff'i küçültmek için isteğe bağlı: `nbstripout`)
+
 ### I. Genişletme (isteğe bağlı)
 - [ ] Streamlit paneli: kullanıcı yaş ve franchise seçer, ortalama primleri görür
 - [ ] Başka kantonlarla karşılaştırma (GE, VD, ZH)
@@ -115,11 +141,82 @@ geneve-saglik-sigortasi/
 | Hazırlık + veri toplama | 2–3 saat |
 | İnceleme + temizleme | 3–5 saat |
 | Analiz + grafikler | 4–6 saat |
-| README + GitHub | 2–3 saat |
-| **Toplam** | **~1–2 hafta sonu** |
+| README + GitHub (iki dilli) | 3–4 saat |
+| **Aşama 1 toplam** | **~1–2 hafta sonu** |
+| Aşama 2: panel (Streamlit, iki dilli) | 1–2 hafta sonu |
 
 ## 5. Kaynaklar
 - opendata.swiss (arama: Krankenversicherungsprämien)
 - priminfo.admin.ch (BAG/OFSP prim bilgisi)
 - BFS/OFS: bfs.admin.ch
+- BAG/OFSP, Verzeichnis der zugelassenen Krankenversicherer (şirket numarası → ad): bag.admin.ch / priminfo.admin.ch
+- Streamlit dokümantasyonu: docs.streamlit.io · Plotly: plotly.com/python
 - pandas dokümantasyonu: pandas.pydata.org
+
+
+---
+
+# Aşama 2: Web paneli (Streamlit)
+
+> Ön koşul: Aşama 1 bitmiş, analiz ve README hazır. Aynı depoda (`analyse-primes-assurance-maladie`) `panel` dalında çalışılır.
+> Panel **iki dilli (FR + TR)** olur; dil seçici kenar çubuğunda durur, varsayılan Fransızca.
+
+### J. Hazırlık
+- [x] Aşama 1'in son halini `main` dalına commit'le (çalışan bir temel olsun)
+- [ ] Yeni dal aç: `git checkout -b panel`
+- [ ] `streamlit` ve `plotly` kütüphanelerini kur, `requirements.txt` dosyasını güncelle
+- [ ] Klasöre `app/` ekle: `app/app.py` (ana dosya) ve gerekirse `app/utils.py`
+
+### K. Veriyi panele hazırla
+- [ ] Mevcut `data/processed/ge_primler.csv` (46.668 satır, ≈5 MB) panel için yeterince küçük; gerekirse `.parquet` sürümü üret
+- [ ] Sadece panelde gereken sütunları tut (yıl, şirket, yaş sınıfı, kaza dahil, franchise, model, model sınıflandırması, tarife adı, prim)
+- [ ] Dosya boyutunu kontrol et (GitHub için 100 MB sınırının çok altında olsun)
+- [ ] Veri okumayı `@st.cache_data` ile önbelleğe al (panel hızlı açılsın)
+
+### L. Panel arayüzü
+- [ ] Başlık ve kısa açıklama (Fransızca ve Türkçe, dil seçici ile)
+- [ ] Kenar çubuğu (sidebar) filtreleri:
+  - [ ] Yıl
+  - [ ] Yaş sınıfı (yetişkin, genç yetişkin, çocuk)
+  - [ ] Kaza kapsamı (dahil / hariç)
+  - [ ] Franchise (yaş sınıfına göre seçenekler değişir: çocuk 0–600, yetişkin 300–2500)
+  - [ ] Model (2019–2026: standart, HMO, aile doktoru, diğer · 2027: standart, praxis, flex, telmed/dijital; sınıflandırma değişikliğini panelde açıkla)
+  - [ ] Şirket (çoklu seçim)
+- [ ] Ana alan: filtreye göre güncellenen tablo (en ucuzdan pahalıya)
+- [ ] Özet kutuları: en ucuz teklif, ortalama prim, en pahalı teklif
+- [ ] Plotly grafikleri:
+  - [ ] Şirketlere göre prim (çubuk)
+  - [ ] Yıllara göre trend (çizgi)
+  - [ ] Franchise etkisi
+- [ ] "Franchise tasarruf hesaplayıcı": kullanıcı franchise seçer, yıllık prim farkını ve başabaş harcamasını görür (varsayımlar görünür olsun)
+- [ ] Tablo verisini CSV olarak indirme düğmesi (isteğe bağlı)
+
+### M. Sorumluluk ve güven
+- [ ] Sayfanın altına açık uyarı ekle (FR + TR): "Bu panel bir veri analizi çalışmasıdır, sigorta tavsiyesi veya resmi karşılaştırma aracı değildir. Güncel primler için priminfo.admin.ch'e bakın."
+- [ ] Veri kaynağı ve lisansı (OFSP/BAG, opendata.swiss) panelde belirt
+- [ ] Verinin hangi yıllara ait olduğunu ve son güncelleme tarihini göster
+
+### N. Test
+- [ ] Yerelde çalıştır: `streamlit run app/app.py`
+- [ ] Tüm filtre kombinasyonlarını dene (boş sonuç çıkarsa "veri yok" mesajı göster)
+- [ ] Mobil ekran görünümünü kontrol et
+- [ ] Her iki dilde de metin, grafik başlığı ve uyarıların tam çevrildiğini kontrol et
+- [ ] Hata ve uyarıları temizle (terminal çıktısına bak)
+
+### O. Yayınlama (ücretsiz)
+- [ ] `requirements.txt` içinde panelin tüm bağımlılıkları olduğunu doğrula
+- [ ] `panel` dalını `main`'e birleştir ve GitHub'a gönder
+- [ ] share.streamlit.io (Streamlit Community Cloud) hesabını GitHub ile bağla
+- [ ] Depoyu, dalı (`main`) ve ana dosyayı (`app/app.py`) seçip yayınla
+- [ ] Canlı bağlantıyı test et (başka tarayıcı ve telefondan)
+
+### P. Cilalama ve paylaşım
+- [ ] README'ye canlı panel bağlantısı ve ekran görüntüsü ekle
+- [ ] GitHub depo sayfasında "Website" alanına panel linkini yaz
+- [ ] LinkedIn'de kısa bir paylaşım yaz ve CV/profile projeyi ekle
+- [ ] Küçük bir demo GIF/ekran görüntüsü kaydet (isteğe bağlı)
+
+### Q. Alternatif: GitHub Pages (statik, daha basit)
+- [ ] Plotly grafiklerini HTML olarak kaydet: `fig.write_html("docs/index.html")`
+- [ ] GitHub depo ayarlarından Pages'i `docs/` klasöründen etkinleştir
+- [ ] Etkileşim sınırlı olduğu için yalnızca Streamlit zor gelirse tercih et

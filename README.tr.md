@@ -70,6 +70,7 @@ pip install -r requirements.txt
 python src/indir.py          # ham veriyi indir (≈240 MB, 2019-2027)
 python src/temizle.py        # data/processed/ge_primler.csv üret
 jupyter lab                  # notebooks/ içindeki 01, 02, 03'ü sırayla çalıştır
+# Fransızca grafikler: NB_LANG=fr jupyter nbconvert --to notebook --execute --output-dir /tmp notebooks/03_analiz_gorsellestirme.ipynb
 ```
 
 `src/temizle.py` şirket adlarını `data/raw/liste_assureurs_2024-10-01.pdf` dosyasından okur (depoda mevcut).
@@ -89,8 +90,9 @@ jupyter lab                  # notebooks/ içindeki 01, 02, 03'ü sırayla çal�
 │   └── 03_analiz_gorsellestirme.ipynb
 ├── src/
 │   ├── indir.py      # veri indirme
-│   └── temizle.py    # temizleme fonksiyonları
-└── outputs/figures/  # README'deki grafikler
+│   ├── temizle.py    # temizleme fonksiyonları
+│   └── etiketler.py  # grafik etiketleri (TR/FR)
+└── outputs/figures/  # Türkçe grafikler; fr/ = Fransızca sürüm
 ```
 
 ## Temiz veri sütunları (`ge_primler.csv`)
