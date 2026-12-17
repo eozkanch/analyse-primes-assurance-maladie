@@ -1,97 +1,98 @@
-# Cenevre'de temel sağlık sigortası primleri (2019–2027)
+🇫🇷 **Français** · 🇹🇷 [Türkçe](README.tr.md)
 
-Cenevre kantonunda (GE) temel sağlık sigortası (LAMal/KVG) **liste primlerini** şirket, franchise, model ve yaş sınıfına göre
-karşılaştıran, yıllar içindeki değişimi gösteren bir veri analizi projesi (Python, pandas, matplotlib/seaborn, Jupyter).
+# Primes de l'assurance-maladie de base à Genève (2019–2027)
 
-> **Bu proje bir analiz çalışmasıdır, finansal veya sigorta tavsiyesi değildir.**
+Analyse de données (Python, pandas, matplotlib/seaborn, Jupyter) comparant les **primes de catalogue** de l'assurance obligatoire des soins (LAMal) dans le canton de Genève (GE)
+selon l'assureur, la franchise, le modèle et la classe d'âge, et montrant leur évolution dans le temps.
 
-## Sorular
+> **Ce projet est une analyse, pas un conseil financier ou en assurance.**
 
-1. Şirketler arasında ne kadar fark var?
-2. Franchise artınca prim ne kadar düşüyor, hangi harcama düzeyinde hangi franchise mantıklı?
-3. HMO / aile doktoru / telemedizin gibi alternatif modeller ne kadar ucuz?
-4. En ucuz ve en pahalı teklifler hangileri?
-5. Primler 2019'dan bu yana nasıl değişti?
-6. Yaş sınıfları arasındaki fark nedir?
+## Questions
 
-Aksi belirtilmedikçe: **yetişkin (26+), kaza kapsamı dahil, aylık prim (CHF/ay), prim yılı 2027** (BAG, Eylül 2026'da yayınladı).
+1. Quelle est la différence entre les assureurs ?
+2. De combien la prime baisse-t-elle quand la franchise augmente, et à partir de quelles dépenses de santé quelle franchise est la plus avantageuse ?
+3. Les modèles alternatifs (HMO, médecin de famille, télémédecine) sont-ils vraiment moins chers ?
+4. Quelles sont les offres les moins chères et les plus chères ?
+5. Comment les primes ont-elles évolué depuis 2019 ?
+6. Quelle est la différence entre les classes d'âge ?
 
-## Ana bulgular (2027, yetişkin, kaza dahil)
+Sauf mention contraire : **adulte (26+), couverture accidents incluse, prime mensuelle (CHF/mois), année de prime 2027** (publiée par l'OFSP en septembre 2026).
 
-1. **Şirket farkı büyük.** Standart modelde, franchise 300 CHF ile en ucuz şirket 711 CHF/ay (Assura-Basis), en pahalısı 916 CHF/ay (rhenusana).
-   Fark 204 CHF/ay, yani **yaklaşık 2.450 CHF/yıl**; ortalama 778 CHF/ay. Tüm modeller dahil 106 teklifte en ucuzla en pahalı arası 304 CHF/ay (3.648 CHF/yıl).
-2. **Franchise 300 → 2500 CHF ortalama 128 CHF/ay (≈1.540 CHF/yıl) tasarruf** sağlıyor (778 → 650 CHF/ay). Karşılığında en kötü durumda
-   cepten ödeme 2.200 CHF artıyor. Yasal katılım payı kuralıyla (%10, yıllık en fazla 700 CHF) başabaş noktası **yıllık ≈2.000 CHF sağlık harcaması**:
-   bunun altında 2500 CHF, üstünde 300 CHF franchise toplamda daha ucuz çıkıyor.
-3. **Alternatif modeller ortalama %12–14 daha ucuz** (aynı şirketin standart tarifesine göre, franchise 300). 2027'de praxis (aile doktoru/HMO/ağ) %14,3,
-   flex %12,1, telmed/dijital %12,0; 2026'da HMO %13,7, aile doktoru %11,6. İndirim 2019'dan beri istikrarlı. Genel olarak en ucuz teklif
-   Assura-Basis'in "QualiMed" (flex) tarifesi: 611,7 CHF/ay.
-4. **Primler 2019–2027'de yaklaşık %21 arttı** (standart model ort. 642 → 778 CHF/ay). En büyük sıçramalar 2024 (+%6,6) ve 2025 (+%5,0); 2027 artışı +%1,9.
-   Şirket sayısı aynı dönemde 36'dan 21'e düştü (birleşme/çekilme).
-5. **Yaş sınıfı:** genç yetişkin (19–25) primi yetişkinin ≈%76'sı (592 CHF/ay); çocuk primi ≈%18'i (143 CHF/ay ortalama).
+## Principaux résultats (2027, adulte, accidents inclus)
 
-## Grafikler
+1. **L'écart entre assureurs est important.** Modèle standard, franchise 300 CHF : l'assureur le moins cher demande 711 CHF/mois (Assura-Basis), le plus cher 916 CHF/mois (rhenusana).
+   Soit 204 CHF/mois d'écart, **environ 2 450 CHF/an** ; la moyenne est de 778 CHF/mois. Sur les 106 offres (tous modèles), l'écart entre la moins chère et la plus chère est de 304 CHF/mois (3 648 CHF/an).
+2. **Passer de la franchise 300 à 2500 CHF fait économiser en moyenne 128 CHF/mois (≈1 540 CHF/an)** (778 → 650 CHF/mois). En contrepartie, la charge maximale à payer de sa poche augmente de 2 200 CHF.
+   Avec la règle légale de quote-part (10 %, max. 700 CHF/an), le seuil de rentabilité se situe à **environ 2 000 CHF de frais de santé par an** :
+   en dessous, la franchise 2500 CHF est globalement moins chère ; au-dessus, c'est la franchise 300 CHF.
+3. **Les modèles alternatifs sont en moyenne 12 à 14 % moins chers** (par rapport au tarif standard du même assureur, franchise 300). En 2027 : praxis (médecin de famille/HMO/réseau) 14,3 %,
+   flex 12,1 %, télémédecine/numérique 12,0 % ; en 2026 : HMO 13,7 %, médecin de famille 11,6 %. Cet écart est stable depuis 2019. L'offre la moins chère de toutes
+   est « QualiMed » (flex) d'Assura-Basis : 611,7 CHF/mois.
+4. **Les primes ont augmenté d'environ 21 % entre 2019 et 2027** (modèle standard, moy. 642 → 778 CHF/mois). Les plus fortes hausses : 2024 (+6,6 %) et 2025 (+5,0 %) ; 2027 : +1,9 %.
+   Le nombre d'assureurs est passé de 36 à 21 sur la période (fusions/retraits).
+5. **Classe d'âge :** la prime des jeunes adultes (19–25 ans) représente ≈76 % de celle d'un adulte (592 CHF/mois) ; celle des enfants ≈18 % (143 CHF/mois en moyenne).
+
+## Graphiques
 
 | | |
 |---|---|
-| ![Şirketlere göre prim](outputs/figures/01_sirketlere_gore_prim.png) | ![Yıllara göre trend](outputs/figures/02_yillara_gore_trend.png) |
-| ![Franchise etkisi](outputs/figures/03_franchise_etkisi.png) | ![Franchise başabaş](outputs/figures/04_franchise_basabas.png) |
-| ![Model farkı](outputs/figures/05_model_farki.png) | ![Yaş sınıfları](outputs/figures/06_yas_siniflari.png) |
+| ![Prime par assureur](outputs/figures/01_sirketlere_gore_prim.png) | ![Évolution annuelle](outputs/figures/02_yillara_gore_trend.png) |
+| ![Effet de la franchise](outputs/figures/03_franchise_etkisi.png) | ![Seuil de rentabilité](outputs/figures/04_franchise_basabas.png) |
+| ![Écart entre modèles](outputs/figures/05_model_farki.png) | ![Classes d'âge](outputs/figures/06_yas_siniflari.png) |
 
-![Isı haritası](outputs/figures/07_isi_haritasi.png)
+![Carte thermique](outputs/figures/07_isi_haritasi.png)
 
-## Sınırlamalar
+*(Les titres et axes des graphiques sont en turc.)*
 
-- Yalnızca **liste (tarife) fiyatları**: kişisel sağlık durumu, gerçek harcama ve gerçek hizmet kalitesi yok.
-- Prim sübvansiyonları (prim indirimi), şirket kampanyaları ve **tamamlayıcı sigortalar (LCA/VVG) kapsam dışı**.
-- Başabaş analizi basitleştirilmiştir (yetişkin, %10 katılım payı, 700 CHF tavan varsayımı; doğum, hastane günlük ücreti vb. dikkate alınmadı).
-- **Model sınıflandırması 2027'de değişti** (HMO/HAM/DIV → PRAXIS/FLEX/TEL_DIG); 2027 ile önceki yıllar model bazında birebir kıyaslanamaz.
-- Şirketler eşit ağırlıkla sayıldı (müşteri sayısı ağırlığı yok). Bazı eski şirketlerin adı, BAG'ın 2024 listesinde olmadığı için `BAG-<numara>` olarak kaldı.
-- KPT'nin standart tarifesinde 2027 dosyasında 2000 CHF franchise seçeneği yok (ham veride de yok).
-- Şirket adları BAG'ın 01.10.2024 tarihli listesinden alındı.
+## Limites
 
-## Veri kaynağı ve lisans
+- Uniquement les **primes de catalogue** : ni état de santé personnel, ni dépenses réelles, ni qualité réelle des prestations.
+- Réductions de primes (subsides), offres promotionnelles et **assurances complémentaires (LCA) exclues**.
+- L'analyse du seuil de rentabilité est simplifiée (adulte, quote-part de 10 %, plafond de 700 CHF ; maternité, forfait hospitalier, etc. non pris en compte).
+- **La classification des modèles a changé en 2027** (HMO/HAM/DIV → PRAXIS/FLEX/TEL_DIG) : 2027 et les années précédentes ne sont pas comparables strictement par modèle.
+- Les assureurs ont le même poids (pas de pondération par nombre d'assurés). Le nom de certains anciens assureurs, absents de la liste OFSP de 2024, reste sous la forme `BAG-<numéro>`.
+- Dans le fichier 2027, le tarif standard de KPT n'a pas d'option de franchise 2000 CHF (absente aussi des données brutes).
+- Les noms des assureurs proviennent de la liste de l'OFSP du 01.10.2024.
 
-- **BAG/OFSP (Federal Halk Sağlığı Dairesi)**, "Krankenversicherungsprämien / Primes de l'assurance-maladie", opendata.swiss:
-  <https://opendata.swiss/de/dataset/health-insurance-premiums> · [priminfo.admin.ch](https://www.priminfo.admin.ch)
-- Şirket adları: BAG, *Verzeichnis der zugelassenen Krankenversicherer* (01.10.2024).
-- **Lisans notu:** opendata.swiss katalog kaydında bu veri seti için lisans alanı boş. Kaynak (BAG/OFSP) her yerde belirtilmiştir.
-  Yeniden dağıtım için opendata.swiss/BAG kullanım koşullarını kontrol edin. Bu nedenle ham CSV dosyaları depoya konmadı (`data/raw/*/Praemien_CH.csv`
-  `.gitignore`'da); `src/indir.py` ile indirilir. Temizlenmiş Cenevre verisi `data/processed/ge_primler.csv` içindedir.
+## Source des données et licence
 
-## Kurulum ve çalıştırma
+- **OFSP/BAG (Office fédéral de la santé publique)**, « Primes de l'assurance-maladie », opendata.swiss :
+  <https://opendata.swiss/fr/dataset/health-insurance-premiums> · [priminfo.admin.ch](https://www.priminfo.admin.ch)
+- Noms des assureurs : OFSP, *Liste des assureurs-maladie admis* (01.10.2024).
+- **Note sur la licence :** le champ de licence est vide dans la fiche opendata.swiss de ce jeu de données. La source (OFSP) est citée partout.
+  Vérifiez les conditions d'utilisation d'opendata.swiss/OFSP avant toute redistribution. Les fichiers CSV bruts ne sont donc pas dans le dépôt (`data/raw/*/Praemien_CH.csv`
+  est dans `.gitignore`) ; ils se téléchargent avec `src/indir.py`. Les données genevoises nettoyées sont dans `data/processed/ge_primler.csv`.
+
+## Installation et exécution
 
 ```bash
 python3.11 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 
-python src/indir.py          # ham veriyi indir (≈240 MB, 2019-2027)
-python src/temizle.py        # data/processed/ge_primler.csv üret
-jupyter lab                  # notebooks/ içindeki 01, 02, 03'ü sırayla çalıştır
+python src/indir.py          # télécharge les données brutes (≈240 Mo, 2019-2027)
+python src/temizle.py        # génère data/processed/ge_primler.csv
+jupyter lab                  # exécuter dans l'ordre les notebooks 01, 02, 03
 ```
 
-`src/temizle.py` şirket adlarını `data/raw/liste_assureurs_2024-10-01.pdf` dosyasından okur (depoda mevcut).
+`src/temizle.py` lit les noms des assureurs dans `data/raw/liste_assureurs_2024-10-01.pdf` (présent dans le dépôt).
 
-## Yapı
+## Structure
 
 ```
-├── README.md
+├── README.md / README.tr.md
 ├── plan.md
 ├── requirements.txt
 ├── data/
-│   ├── raw/          # ham dosyalar (büyük CSV'ler git'te yok, src/indir.py ile gelir)
-│   └── processed/    # ge_primler.csv (temiz veri)
-├── notebooks/
-│   ├── 01_veri_inceleme.ipynb
-│   ├── 02_temizleme.ipynb
-│   └── 03_analiz_gorsellestirme.ipynb
+│   ├── raw/          # données brutes (gros CSV hors git, obtenus via src/indir.py)
+│   └── processed/    # ge_primler.csv (données nettoyées)
+├── notebooks/        # 01_veri_inceleme, 02_temizleme, 03_analiz_gorsellestirme
 ├── src/
-│   ├── indir.py      # veri indirme
-│   └── temizle.py    # temizleme fonksiyonları
-└── outputs/figures/  # README'deki grafikler
+│   ├── indir.py      # téléchargement
+│   └── temizle.py    # fonctions de nettoyage
+└── outputs/figures/  # graphiques du README
 ```
 
-## Temiz veri sütunları (`ge_primler.csv`)
+## Colonnes des données nettoyées (`ge_primler.csv`)
 
-`yil` (prim yılı), `sirket_no` (BAG no), `sirket`, `yas_sinifi`, `yas_alt_grubu`, `kaza_dahil`, `tarife_id`, `tarife_adi`, `model`,
-`model_siniflamasi`, `franchise` (CHF), `prim_chf_ay`, `ordinary_franchise`, `standart_model`.
+`yil` (année de prime), `sirket_no` (n° OFSP), `sirket` (assureur), `yas_sinifi` (classe d'âge), `yas_alt_grubu` (sous-groupe d'âge), `kaza_dahil` (accidents inclus), `tarife_id`, `tarife_adi`, `model`,
+`model_siniflamasi` (classification du modèle), `franchise` (CHF), `prim_chf_ay` (prime CHF/mois), `ordinary_franchise`, `standart_model`.

@@ -1,0 +1,99 @@
+🇫🇷 [Français](README.md) · 🇹🇷 **Türkçe**
+
+# Cenevre'de temel sağlık sigortası primleri (2019–2027)
+
+Cenevre kantonunda (GE) temel sağlık sigortası (LAMal/KVG) **liste primlerini** şirket, franchise, model ve yaş sınıfına göre
+karşılaştıran, yıllar içindeki değişimi gösteren bir veri analizi projesi (Python, pandas, matplotlib/seaborn, Jupyter).
+
+> **Bu proje bir analiz çalışmasıdır, finansal veya sigorta tavsiyesi değildir.**
+
+## Sorular
+
+1. Şirketler arasında ne kadar fark var?
+2. Franchise artınca prim ne kadar düşüyor, hangi harcama düzeyinde hangi franchise mantıklı?
+3. HMO / aile doktoru / telemedizin gibi alternatif modeller ne kadar ucuz?
+4. En ucuz ve en pahalı teklifler hangileri?
+5. Primler 2019'dan bu yana nasıl değişti?
+6. Yaş sınıfları arasındaki fark nedir?
+
+Aksi belirtilmedikçe: **yetişkin (26+), kaza kapsamı dahil, aylık prim (CHF/ay), prim yılı 2027** (BAG, Eylül 2026'da yayınladı).
+
+## Ana bulgular (2027, yetişkin, kaza dahil)
+
+1. **Şirket farkı büyük.** Standart modelde, franchise 300 CHF ile en ucuz şirket 711 CHF/ay (Assura-Basis), en pahalısı 916 CHF/ay (rhenusana).
+   Fark 204 CHF/ay, yani **yaklaşık 2.450 CHF/yıl**; ortalama 778 CHF/ay. Tüm modeller dahil 106 teklifte en ucuzla en pahalı arası 304 CHF/ay (3.648 CHF/yıl).
+2. **Franchise 300 → 2500 CHF ortalama 128 CHF/ay (≈1.540 CHF/yıl) tasarruf** sağlıyor (778 → 650 CHF/ay). Karşılığında en kötü durumda
+   cepten ödeme 2.200 CHF artıyor. Yasal katılım payı kuralıyla (%10, yıllık en fazla 700 CHF) başabaş noktası **yıllık ≈2.000 CHF sağlık harcaması**:
+   bunun altında 2500 CHF, üstünde 300 CHF franchise toplamda daha ucuz çıkıyor.
+3. **Alternatif modeller ortalama %12–14 daha ucuz** (aynı şirketin standart tarifesine göre, franchise 300). 2027'de praxis (aile doktoru/HMO/ağ) %14,3,
+   flex %12,1, telmed/dijital %12,0; 2026'da HMO %13,7, aile doktoru %11,6. İndirim 2019'dan beri istikrarlı. Genel olarak en ucuz teklif
+   Assura-Basis'in "QualiMed" (flex) tarifesi: 611,7 CHF/ay.
+4. **Primler 2019–2027'de yaklaşık %21 arttı** (standart model ort. 642 → 778 CHF/ay). En büyük sıçramalar 2024 (+%6,6) ve 2025 (+%5,0); 2027 artışı +%1,9.
+   Şirket sayısı aynı dönemde 36'dan 21'e düştü (birleşme/çekilme).
+5. **Yaş sınıfı:** genç yetişkin (19–25) primi yetişkinin ≈%76'sı (592 CHF/ay); çocuk primi ≈%18'i (143 CHF/ay ortalama).
+
+## Grafikler
+
+| | |
+|---|---|
+| ![Şirketlere göre prim](outputs/figures/01_sirketlere_gore_prim.png) | ![Yıllara göre trend](outputs/figures/02_yillara_gore_trend.png) |
+| ![Franchise etkisi](outputs/figures/03_franchise_etkisi.png) | ![Franchise başabaş](outputs/figures/04_franchise_basabas.png) |
+| ![Model farkı](outputs/figures/05_model_farki.png) | ![Yaş sınıfları](outputs/figures/06_yas_siniflari.png) |
+
+![Isı haritası](outputs/figures/07_isi_haritasi.png)
+
+## Sınırlamalar
+
+- Yalnızca **liste (tarife) fiyatları**: kişisel sağlık durumu, gerçek harcama ve gerçek hizmet kalitesi yok.
+- Prim sübvansiyonları (prim indirimi), şirket kampanyaları ve **tamamlayıcı sigortalar (LCA/VVG) kapsam dışı**.
+- Başabaş analizi basitleştirilmiştir (yetişkin, %10 katılım payı, 700 CHF tavan varsayımı; doğum, hastane günlük ücreti vb. dikkate alınmadı).
+- **Model sınıflandırması 2027'de değişti** (HMO/HAM/DIV → PRAXIS/FLEX/TEL_DIG); 2027 ile önceki yıllar model bazında birebir kıyaslanamaz.
+- Şirketler eşit ağırlıkla sayıldı (müşteri sayısı ağırlığı yok). Bazı eski şirketlerin adı, BAG'ın 2024 listesinde olmadığı için `BAG-<numara>` olarak kaldı.
+- KPT'nin standart tarifesinde 2027 dosyasında 2000 CHF franchise seçeneği yok (ham veride de yok).
+- Şirket adları BAG'ın 01.10.2024 tarihli listesinden alındı.
+
+## Veri kaynağı ve lisans
+
+- **BAG/OFSP (Federal Halk Sağlığı Dairesi)**, "Krankenversicherungsprämien / Primes de l'assurance-maladie", opendata.swiss:
+  <https://opendata.swiss/de/dataset/health-insurance-premiums> · [priminfo.admin.ch](https://www.priminfo.admin.ch)
+- Şirket adları: BAG, *Verzeichnis der zugelassenen Krankenversicherer* (01.10.2024).
+- **Lisans notu:** opendata.swiss katalog kaydında bu veri seti için lisans alanı boş. Kaynak (BAG/OFSP) her yerde belirtilmiştir.
+  Yeniden dağıtım için opendata.swiss/BAG kullanım koşullarını kontrol edin. Bu nedenle ham CSV dosyaları depoya konmadı (`data/raw/*/Praemien_CH.csv`
+  `.gitignore`'da); `src/indir.py` ile indirilir. Temizlenmiş Cenevre verisi `data/processed/ge_primler.csv` içindedir.
+
+## Kurulum ve çalıştırma
+
+```bash
+python3.11 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+
+python src/indir.py          # ham veriyi indir (≈240 MB, 2019-2027)
+python src/temizle.py        # data/processed/ge_primler.csv üret
+jupyter lab                  # notebooks/ içindeki 01, 02, 03'ü sırayla çalıştır
+```
+
+`src/temizle.py` şirket adlarını `data/raw/liste_assureurs_2024-10-01.pdf` dosyasından okur (depoda mevcut).
+
+## Yapı
+
+```
+├── README.md / README.tr.md
+├── plan.md
+├── requirements.txt
+├── data/
+│   ├── raw/          # ham dosyalar (büyük CSV'ler git'te yok, src/indir.py ile gelir)
+│   └── processed/    # ge_primler.csv (temiz veri)
+├── notebooks/
+│   ├── 01_veri_inceleme.ipynb
+│   ├── 02_temizleme.ipynb
+│   └── 03_analiz_gorsellestirme.ipynb
+├── src/
+│   ├── indir.py      # veri indirme
+│   └── temizle.py    # temizleme fonksiyonları
+└── outputs/figures/  # README'deki grafikler
+```
+
+## Temiz veri sütunları (`ge_primler.csv`)
+
+`yil` (prim yılı), `sirket_no` (BAG no), `sirket`, `yas_sinifi`, `yas_alt_grubu`, `kaza_dahil`, `tarife_id`, `tarife_adi`, `model`,
+`model_siniflamasi`, `franchise` (CHF), `prim_chf_ay`, `ordinary_franchise`, `standart_model`.

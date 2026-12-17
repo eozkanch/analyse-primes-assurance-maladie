@@ -50,7 +50,7 @@ geneve-saglik-sigortasi/
 - [x] Kütüphaneleri kur: `pandas matplotlib seaborn plotly jupyter openpyxl requests`
 - [x] `requirements.txt` oluştur (`pip freeze > requirements.txt`)
 - [x] `git init` yap, `.gitignore` ekle (`.venv/`, `.ipynb_checkpoints/`, `__pycache__/`)
-- [ ] GitHub'da boş bir depo (repo) aç
+- [x] GitHub'da boş bir depo (repo) aç
 
 ### B. Veri toplama
 - [x] Kaynağı bul: opendata.swiss içinde "Krankenversicherungsprämien / Primes de l'assurance-maladie" ve priminfo.admin.ch (BAG/OFSP)
@@ -98,7 +98,7 @@ geneve-saglik-sigortasi/
 ### H. GitHub ve sunum
 - [x] README.md yaz: soru, veri kaynağı, yöntem, ana grafikler, bulgular, kurulum ve çalıştırma adımları
 - [x] Notebook'ları baştan sona çalıştırıp hatasız olduğunu doğrula
-- [ ] İlk commit ve `git push`
+- [x] İlk commit ve `git push`
 - [ ] Depo açıklaması ve etiketler (topics): `data-analysis`, `python`, `switzerland`, `open-data`
 - [ ] LinkedIn'de kısa bir paylaşım ve CV'ye proje linki ekle
 
