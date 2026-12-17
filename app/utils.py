@@ -14,10 +14,15 @@ VERI_GUNCELLEME = "2026-09-29"  # opendata.swiss kaydındaki 'modified' tarihi (
 
 
 @st.cache_data
-def veri_yukle() -> pd.DataFrame:
-    df = pd.read_csv(VERI, usecols=KOLONLAR)
+def _oku(yol: str, degisim: float, kolonlar: tuple) -> pd.DataFrame:
+    """Önbellek anahtarı = dosya yolu + değişim zamanı + sütunlar: veri veya sütun listesi değişince eski önbellek kullanılmaz."""
+    df = pd.read_csv(yol, usecols=list(kolonlar))
     # Çocuk: yalnızca K1 (indirimsiz prim); K3/K4/K5 kardeş indirimli primlerdir
     return df[(df.yas_sinifi != "cocuk") | (df.yas_alt_grubu == "K1")].drop(columns="yas_alt_grubu")
+
+
+def veri_yukle() -> pd.DataFrame:
+    return _oku(str(VERI), VERI.stat().st_mtime, tuple(KOLONLAR))
 
 
 def katilim_tavani(yas_sinifi: str) -> int:
