@@ -41,7 +41,8 @@ def test_sadece_cenevre_ve_tum_yillar(df):
 def test_mukerrer_ve_eksik_yok(df):
     anahtar = ["yil", "sirket_no", "tarife_id", "yas_alt_grubu", "kaza_dahil", "franchise"]
     assert not df.duplicated(anahtar).any()
-    assert not df.isna().any().any()
+    # sigortalı sayısı yalnızca güncel şirketler için var; diğer sütunlarda eksik olmamalı
+    assert not df.drop(columns=["sigortali_ge", "pay_ge_yuzde"]).isna().any().any()
 
 
 def test_prim_pozitif_ve_makul(df):
@@ -63,3 +64,15 @@ def test_franchise_artinca_prim_dusuyor(df):
     p = d.pivot_table(index="sirket_no", columns="franchise", values="prim_chf_ay")
     ort = p.mean()
     assert ort.is_monotonic_decreasing
+
+
+def test_pazar_paylari_toplami_100(df):
+    p = df[df.yil == 2027].drop_duplicates("sirket_no").set_index("sirket_no").pay_ge_yuzde
+    assert p.notna().all()                      # 2027'de aktif 21 şirketin hepsinin sigortalı sayısı var
+    assert abs(p.sum() - 100) < 0.5
+    assert p.max() < 30
+
+
+def test_buyuk_dort_pazarin_cogunlugu(df):
+    p = df[df.yil == 2027].drop_duplicates("sirket_no").pay_ge_yuzde.nlargest(4).sum()
+    assert 75 < p < 82

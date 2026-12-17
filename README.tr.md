@@ -33,6 +33,7 @@ Aksi belirtilmedikçe: **yetişkin (26+), kaza kapsamı dahil, aylık prim (CHF/
 
 1. **Şirket farkı büyük.** Standart modelde, franchise 300 CHF ile en ucuz şirket 711 CHF/ay (Assura-Basis), en pahalısı 916 CHF/ay (rhenusana).
    Fark 204 CHF/ay, yani **yaklaşık 2.450 CHF/yıl**; ortalama 778 CHF/ay. Tüm modeller dahil 106 teklifte en ucuzla en pahalı arası 304 CHF/ay (3.648 CHF/yıl).
+   **Dikkat:** en pahalı şirketlerin (rhenusana, Agrisano, vita surselva) Cenevre'de 2025'te sırasıyla 3, 13 ve ≈0 sigortalısı vardı; bu en yüksek fark bu yüzden teoriktir (bulgu 7'ye bakın).
 2. **Franchise 300 → 2500 CHF ortalama 128 CHF/ay (≈1.540 CHF/yıl) tasarruf** sağlıyor (778 → 650 CHF/ay). Karşılığında en kötü durumda
    cepten ödeme 2.200 CHF artıyor. Yasal katılım payı kuralıyla (%10, yıllık en fazla 700 CHF) başabaş noktası **yıllık ≈2.000 CHF sağlık harcaması**:
    bunun altında 2500 CHF, üstünde 300 CHF franchise toplamda daha ucuz çıkıyor.
@@ -43,6 +44,7 @@ Aksi belirtilmedikçe: **yetişkin (26+), kaza kapsamı dahil, aylık prim (CHF/
    Şirket sayısı aynı dönemde 36'dan 21'e düştü (birleşme/çekilme).
 5. **Yaş sınıfı:** genç yetişkin (19–25) primi yetişkinin ≈%76'sı (592 CHF/ay). Çocuk için (indirimsiz "K1" primi) franchise 300'de ≈175 CHF/ay (≈%22), çocuğun kendi standart franchise'ı olan 0 CHF'de ≈192 CHF/ay (≈%25).
 6. **Ağırlıklandırma:** Cenevre'deki sigortalı sayısına göre (BAG, 2025) ağırlıklı ortalama prim (standart, franchise 300) **762 CHF/ay**; eşit ağırlıkla 778 CHF/ay. Assura-Basis, Mutuel, Helsana ve CSS birlikte sigortalıların ≈%79'unu kapsıyor.
+7. **Gerçekten önemli fark:** bu dört büyük şirket arasında (standart, franchise 300) prim 711 ile 791 CHF/ay arasında, yani **≈80 CHF/ay (≈960 CHF/yıl)** fark var. **Cenevre sigortalılarının %77'si** en ucuz şirketten (Assura-Basis, %23) daha pahalı bir şirkette; bunların ≈%55'i (Mutuel, Helsana, CSS) ayda 68–80 CHF fazla ödüyor. Pazar payı %1'in altındaki 11 şirket sigortalıların yalnızca %2,9'unu kapsıyor. (Pazar payı = Cenevre'deki 2025 ortalama sigortalı sayısı, BAG; sigortalıların hangi model ve franchise'ı seçtiğini söylemez.)
 
 ## Grafikler
 
@@ -66,12 +68,14 @@ Aksi belirtilmedikçe: **yetişkin (26+), kaza kapsamı dahil, aylık prim (CHF/
 - **Çocuk alt grupları** (BAG `Tarife.csv`): K1 = indirimsiz prim; K3 = 3. çocuktan itibaren indirim; K4/K5 = tüm çocuklara 2./3. çocuktan itibaren indirim. Karşılaştırmada yalnızca K1 kullanıldı.
 - **2026 → 2027 model eşlemesi** (aynı şirketin aynı adlı 49 tarifesi): HMO → praxis (8'in 7'si); aile doktoru → praxis (24'ün 16'sı), flex (7); diğer → telmed/dijital (17'nin 14'ü), flex (3). Eşleme yaklaşıktır.
 - **Katılım payı** (%10, yıllık tavan yetişkin 700 / çocuk 350 CHF) BAG sitesinden doğrulandı.
+- **Kapsama alanı** (BAG `Einzugsgebiete` ve `Eingeschr.-Tät.gebiete` dosyaları): Cenevre'de 85 alternatif tarifenin hiçbiri belirli belediyelerle sınırlı değil ve 21 şirketin hepsi tüm kantonda faaliyette; yani en ucuz teklif her yerde alınabilir. Ağ içi doktor seçme zorunluluğu (HMO/praxis) model koşuludur, bu dosyalarda yer almaz.
 
 ## Veri kaynağı ve lisans
 
 - **BAG/OFSP (Federal Halk Sağlığı Dairesi)**, "Krankenversicherungsprämien / Primes de l'assurance-maladie", opendata.swiss:
   <https://opendata.swiss/de/dataset/health-insurance-premiums> · [priminfo.admin.ch](https://www.priminfo.admin.ch)
 - Şirket adları: BAG, *Verzeichnis der zugelassenen Krankenversicherer* (01.10.2024; kapanmış şirketler için 01.01.2021).
+- Pazar payları ve kapsama alanları: BAG, `Versichertenbestand_CH`, `Einzugsgebiete`, `Eingeschr.-Tät.gebiete` dosyaları (aynı veri seti).
 - **Lisans notu:** opendata.swiss katalog kaydında bu veri seti için lisans alanı boş. Kaynak (BAG/OFSP) her yerde belirtilmiştir.
   Yeniden dağıtım için opendata.swiss/BAG kullanım koşullarını kontrol edin. Bu nedenle ham CSV dosyaları depoya konmadı (`data/raw/*/Praemien_CH.csv`
   `.gitignore`'da); `src/indir.py` ile indirilir. Temizlenmiş Cenevre verisi `data/processed/ge_primler.csv` içindedir.
@@ -120,4 +124,4 @@ python -m pytest tests       # temizleme testleri
 ## Temiz veri sütunları (`ge_primler.csv`)
 
 `yil` (prim yılı), `sirket_no` (BAG no), `sirket`, `yas_sinifi`, `yas_alt_grubu`, `kaza_dahil`, `tarife_id`, `tarife_adi`, `model`,
-`model_siniflamasi`, `franchise` (CHF), `prim_chf_ay`, `ordinary_franchise`, `standart_model`.
+`model_siniflamasi`, `franchise` (CHF), `prim_chf_ay`, `ordinary_franchise`, `standart_model`, `sigortali_ge` (Cenevre'deki 2025 ortalama sigortalı sayısı), `pay_ge_yuzde` (pazar payı, %).

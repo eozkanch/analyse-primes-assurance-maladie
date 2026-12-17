@@ -93,10 +93,22 @@ def sirket_adlari() -> pd.DataFrame:
     return tum.drop_duplicates("sirket_no", keep="first")
 
 
+def sigortali_sayilari(kanton: str = "GE") -> pd.DataFrame:
+    """BAG Versichertenbestand_CH: şirket başına ortalama sigortalı sayısı (2025) ve kanton içi pay (%).
+
+    Dosya yalnızca güncel dönemi içerir; 2019-2023'te çekilen şirketler için değer yoktur (NaN).
+    """
+    vb = pd.read_csv(RAW / "2027" / "Versichertenbestand_CH.csv", encoding="utf-8-sig")
+    vb = vb[vb["Kanton"] == kanton].rename(columns={"Versicherer": "sirket_no", "Durchschnittsbestand": "sigortali_ge"})
+    vb["pay_ge_yuzde"] = vb["sigortali_ge"] / vb["sigortali_ge"].sum() * 100
+    return vb[["sirket_no", "sigortali_ge", "pay_ge_yuzde"]]
+
+
 def hepsini_olustur() -> pd.DataFrame:
     df = pd.concat([temizle_yil(y) for y in YILLAR], ignore_index=True)
     adlar = sirket_adlari()
     df = df.merge(adlar, on="sirket_no", how="left")
+    df = df.merge(sigortali_sayilari(), on="sirket_no", how="left")
     df["sirket"] = df["sirket"].fillna("BAG-" + df["sirket_no"].astype(str))
     return df
 

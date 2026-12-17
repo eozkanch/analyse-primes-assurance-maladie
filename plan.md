@@ -124,6 +124,10 @@ Cenevre'de sağlık sigortası primi karşılaştırması/   (GitHub: analyse-pr
 - [x] `src/temizle.py` için küçük testler (model eşleme, franchise ayrıştırma, mükerrer kontrolü)
 - [x] Adı bulunamayan eski şirketleri (BAG-xxx) güncel BAG listesiyle eşle (2026 listesi otomatik indirmede engellendi, elle indir)
 - [x] Şirketleri müşteri sayısına göre ağırlıklandır (`Versichertenbestand_CH.csv`), ağırlıklı ve ağırlıksız ortalamayı karşılaştır
+- [x] Kapsama alanı kontrolü: `Einzugsgebiete` ve `Eingeschr.-Tät.gebiete` dosyalarında Cenevre'de kısıtlı tarife/şirket yok (notebook 03, README)
+- [x] Pazar payı sütunlarını (`sigortali_ge`, `pay_ge_yuzde`) temiz veriye, panele (tablo, hover, yorum cümlesi) ve README'ye ekle
+- [x] "En pahalı teklif" yanıltıcı olmasın: en pahalı şirketlerin sigortalı sayısını göster (README bulgu 7, panel özet kutusu)
+
 - [x] Çocuk alt gruplarının (K1–K5) anlamını BAG kaynağından doğrula ve README'ye yaz
 - [x] Başabaş analizindeki yasal varsayımları (katılım payı %10, tavan yetişkin 700 / çocuk 350 CHF) resmi kaynaktan doğrula
 - [x] 2027 model sınıflandırması ile eski sınıflandırma arasında bir eşleme tablosu hazırla (ör. PRAXIS ≈ HMO + aile doktoru) ve sınırlamalarını yaz

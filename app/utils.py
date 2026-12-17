@@ -9,7 +9,7 @@ import streamlit as st
 
 VERI = Path(__file__).resolve().parents[1] / "data" / "processed" / "ge_primler.csv"
 KOLONLAR = ["yil", "sirket", "yas_sinifi", "kaza_dahil", "franchise", "model", "model_siniflamasi",
-            "tarife_adi", "yas_alt_grubu", "prim_chf_ay"]
+            "tarife_adi", "yas_alt_grubu", "prim_chf_ay", "pay_ge_yuzde"]
 VERI_GUNCELLEME = "2026-09-29"  # opendata.swiss kaydındaki 'modified' tarihi (BAG)
 
 
@@ -116,6 +116,12 @@ GITHUB = "https://github.com/eozkanch/analyse-primes-assurance-maladie"
 ACCENT, NEUTRAL = "#C8102E", "#5B7C99"  # tek vurgu rengi + nötr ton
 
 
+def pay_metni(p: float, lang: str) -> str:
+    """Pazar payı metni; çok küçük paylar '<0.1' diye gösterilir."""
+    s = "< 0.1" if p < 0.05 else f"{p:.1f}"
+    return f"{s} %" if lang == "fr" else f"%{s}".replace("%< ", "<%")
+
+
 def chf(x: float, ondalik: int = 0) -> str:
     """İsviçre biçimi: 1'234 veya 1'234.5"""
     return f"{x:,.{ondalik}f}".replace(",", "'")
@@ -159,6 +165,11 @@ TX = {
         "about_title": "À propos",
         "about_md": "Projet d'analyse de données ouvert. Code, notebooks et méthode : [GitHub]({gh}). Auteur : [eozkanch](https://github.com/eozkanch).",
         "trend_note": "Seul le modèle standard est comparable sur toutes les années (l'OFSP a changé les catégories alternatives en 2027). Franchise et assureurs : selon vos filtres.",
+        "col_share": "Part de marché (%)",
+        "share_of": "part de marché : {p}",
+        "c_market": "Les 4 plus gros assureurs de la sélection regroupent **{s:.0f} %** des assurés genevois ; entre eux, l'écart entre leurs offres les moins chères est de **{d} CHF/mois** (≈ {y} CHF/an). "
+                    "Les assureurs sous 1 % de part de marché ne regroupent que {sm:.1f} % des assurés : les offres les plus chères concernent donc très peu de monde.",
+        "share_note": "Part de marché = assurés moyens à Genève en 2025 (OFSP) ; disponible seulement pour les assureurs encore actifs.",
         "first_load": "Le premier chargement peut prendre quelques secondes (hébergement gratuit).",
     },
     "tr": {
@@ -198,6 +209,11 @@ TX = {
         "about_title": "Hakkında",
         "about_md": "Açık bir veri analizi projesi. Kod, notebook'lar ve yöntem: [GitHub]({gh}). Yazar: [eozkanch](https://github.com/eozkanch).",
         "trend_note": "Yalnızca standart model tüm yıllarda karşılaştırılabilir (BAG alternatif model kategorilerini 2027'de değiştirdi). Franchise ve şirketler: filtrelerinize göre.",
+        "col_share": "Pazar payı (%)",
+        "share_of": "pazar payı: {p}",
+        "c_market": "Seçimdeki en büyük 4 şirket Cenevre sigortalılarının **%{s:.0f}**'ini kapsıyor; en ucuz teklifleri arasındaki fark **{d} CHF/ay** (≈ {y} CHF/yıl). "
+                    "Pazar payı %1'in altındaki şirketler sigortalıların yalnızca %{sm:.1f}'ini kapsıyor: en pahalı teklifler çok az kişiyi ilgilendiriyor.",
+        "share_note": "Pazar payı = Cenevre'deki 2025 ortalama sigortalı sayısı (BAG); yalnızca hâlâ faaliyette olan şirketler için vardır.",
         "first_load": "İlk açılış birkaç saniye sürebilir (ücretsiz barındırma).",
     },
 }

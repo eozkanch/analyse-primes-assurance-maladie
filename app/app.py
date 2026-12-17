@@ -110,24 +110,26 @@ else:
     with st.container(border=True):
         c1, c2, c3 = st.columns(3)
         c1.metric(t["cheapest"], f"CHF {U.chf(ucuz.prim_chf_ay, 1)}", help=t["per_month"])
-        c1.caption(f"{ucuz.sirket} · {ucuz.tarife_adi}")
+        c1.caption(f"{ucuz.sirket} · {ucuz.tarife_adi}" + (f" · {t['share_of'].format(p=U.pay_metni(ucuz.pay_ge_yuzde, lang))}" if pd.notna(ucuz.pay_ge_yuzde) else ""))
         c2.metric(t["average"], f"CHF {U.chf(sel.prim_chf_ay.mean(), 1)}", help=t["per_month"])
         c2.caption(t["offers"].format(n=len(sel)))
         c3.metric(t["priciest"], f"CHF {U.chf(pahali.prim_chf_ay, 1)}", help=t["per_month"])
-        c3.caption(f"{pahali.sirket} · {pahali.tarife_adi}")
+        c3.caption(f"{pahali.sirket} · {pahali.tarife_adi}" + (f" · {t['share_of'].format(p=U.pay_metni(pahali.pay_ge_yuzde, lang))}" if pd.notna(pahali.pay_ge_yuzde) else ""))
 
     tab1, tab2, tab3, tab4, tab5 = st.tabs([t["tab_overview"], t["tab_insurers"], t["tab_trend"], t["tab_franchise"], t["tab_method"]])
 
     # ---- 1) genel görünüm: tablo
     with tab1:
         st.subheader(t["table"])
-        tablo = (sel.sort_values("prim_chf_ay")[["sirket", "tarife_adi", "model", "prim_chf_ay"]]
+        tablo = (sel.sort_values("prim_chf_ay")[["sirket", "tarife_adi", "model", "prim_chf_ay", "pay_ge_yuzde"]]
                  .assign(model=lambda d: d.model.map(model_ad))
-                 .rename(columns={"sirket": t["col_insurer"], "tarife_adi": t["col_tariff"], "model": t["col_model"], "prim_chf_ay": t["col_premium"]}))
+                 .rename(columns={"sirket": t["col_insurer"], "tarife_adi": t["col_tariff"], "model": t["col_model"], "prim_chf_ay": t["col_premium"], "pay_ge_yuzde": t["col_share"]}))
         st.dataframe(
             tablo, hide_index=True, width="stretch",
             column_config={t["col_premium"]: st.column_config.ProgressColumn(
-                t["col_premium"], format="CHF %.2f", min_value=0.0, max_value=float(base.prim_chf_ay.max()))})
+                t["col_premium"], format="CHF %.2f", min_value=0.0, max_value=float(base.prim_chf_ay.max())),
+                           t["col_share"]: st.column_config.NumberColumn(t["col_share"], format="%.1f %%")})
+        st.caption(t["share_note"])
         st.download_button(t["download"], tablo.to_csv(index=False).encode("utf-8"), file_name=f"primes_ge_{yil}.csv", mime="text/csv")
 
     # ---- 2) şirketler: çubuk + ısı haritası
@@ -138,12 +140,20 @@ else:
         en_ucuz["renk"] = np.where(en_ucuz.prim_chf_ay == en_ucuz.prim_chf_ay.min(), t["legend_cheapest"], t["legend_others"])
         fig = px.bar(en_ucuz, x="prim_chf_ay", y="sirket", orientation="h", color="renk",
                      color_discrete_map={t["legend_cheapest"]: U.ACCENT, t["legend_others"]: U.NEUTRAL},
-                     custom_data=["tarife_adi", "model_ad"], labels={"prim_chf_ay": t["y_premium"], "sirket": "", "renk": ""})
-        fig.update_traces(hovertemplate="<b>%{y}</b><br>%{x:.1f} " + t["hover_premium"] + "<br>%{customdata[0]} · %{customdata[1]}<extra></extra>")
+                     custom_data=["tarife_adi", "model_ad", "pay_ge_yuzde"], labels={"prim_chf_ay": t["y_premium"], "sirket": "", "renk": ""})
+        fig.update_traces(hovertemplate="<b>%{y}</b><br>%{x:.1f} " + t["hover_premium"] + "<br>%{customdata[0]} · %{customdata[1]}<br>" + t["col_share"] + ": %{customdata[2]:.1f}<extra></extra>")
         fig.update_layout(**PLOT, yaxis={"categoryorder": "total descending"}, xaxis=dict(rangemode="tozero"),
                           height=max(380, 28 * len(en_ucuz) + 80), legend=dict(orientation="h", y=1.08, x=0))
         st.plotly_chart(fig, width="stretch")
         st.markdown(t["c_insurer"].format(d=U.chf(pahali.prim_chf_ay - ucuz.prim_chf_ay), y=U.chf(12 * (pahali.prim_chf_ay - ucuz.prim_chf_ay))))
+
+        # gerçek yaşamda kaç kişiyi ilgilendiriyor? (pazar payı)
+        payli = en_ucuz.dropna(subset=["pay_ge_yuzde"])
+        if len(payli) >= 4:
+            b4 = payli.nlargest(4, "pay_ge_yuzde")
+            kucuk = payli[payli.pay_ge_yuzde < 1].pay_ge_yuzde.sum()
+            fark = b4.prim_chf_ay.max() - b4.prim_chf_ay.min()
+            st.markdown(t["c_market"].format(s=b4.pay_ge_yuzde.sum(), d=U.chf(fark), y=U.chf(12 * fark), sm=kucuk))
 
         st.subheader(t["heat_title"])
         hm = (cur[cur.model.isin(secili_model) & cur.sirket.isin(secili_sirket)]

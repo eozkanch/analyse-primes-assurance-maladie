@@ -46,6 +46,25 @@ def indir(yillar: list[int], hedef: Path = RAW) -> None:
         print(f"{y}: {cikti} ({len(veri) / 1e6:.1f} MB)")
 
 
+EK_DOSYALAR = {  # katalogdaki ad -> yerel ad
+    "Versichertenbestand_CH.csv": "Versichertenbestand_CH.csv",
+    "Einzugsgebiete.csv": "Einzugsgebiete.csv",
+    "Eingeschr.-Tät.gebiete.csv": "Eingeschr_Taet_gebiete.csv",
+}
+
+
+def ek_dosyalar_indir(hedef: Path = RAW) -> None:
+    """Sigortalı sayıları ve kapsama alanı dosyaları (güncel yıl) -> data/raw/2027/."""
+    res = kaynaklar()
+    klasor = hedef / "2027"
+    klasor.mkdir(parents=True, exist_ok=True)
+    for ad, yerel in EK_DOSYALAR.items():
+        if ad in res:
+            yol = klasor / yerel
+            yol.write_bytes(requests.get(res[ad], headers=HDR, timeout=120).content)
+            print(f"ek dosya: {yol}")
+
+
 def _arsivde_var(res: dict[str, str], yil: int) -> bool:
     return f"Archiv_Praemien_{yil}.zip" in res
 
@@ -53,3 +72,4 @@ def _arsivde_var(res: dict[str, str], yil: int) -> bool:
 if __name__ == "__main__":
     yillar = [int(a) for a in sys.argv[1:]] or list(range(2019, 2028))
     indir(yillar)
+    ek_dosyalar_indir()
