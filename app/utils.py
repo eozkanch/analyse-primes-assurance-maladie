@@ -60,7 +60,7 @@ T = {
         "cheapest": "Offre la moins chère", "average": "Prime moyenne", "priciest": "Offre la plus chère", "per_month": "CHF/mois",
         "offers": "{n} offres", "table": "Offres (de la moins chère à la plus chère)", "download": "Télécharger en CSV",
         "col_insurer": "Assureur", "col_tariff": "Tarif", "col_model": "Modèle", "col_premium": "Prime (CHF/mois)",
-        "chart_insurer": "Prime par assureur (offre la moins chère de chacun)", "chart_trend": "Évolution annuelle (moyenne et fourchette)",
+        "chart_insurer": "Prime par assureur (offre la moins chère de chacun)", "chart_trend": "Évolution annuelle du modèle standard (moyenne et fourchette)",
         "chart_fr": "Effet de la franchise (prime moyenne)", "mean": "Moyenne", "range": "Min–max",
         "x_year": "Année de prime", "y_premium": "Prime mensuelle (CHF/mois)", "x_fr": "Franchise (CHF)",
         "calc": "Calculateur d'économie sur la franchise", "from": "Franchise actuelle", "to": "Franchise comparée",
@@ -90,7 +90,7 @@ T = {
         "cheapest": "En ucuz teklif", "average": "Ortalama prim", "priciest": "En pahalı teklif", "per_month": "CHF/ay",
         "offers": "{n} teklif", "table": "Teklifler (ucuzdan pahalıya)", "download": "CSV olarak indir",
         "col_insurer": "Şirket", "col_tariff": "Tarife", "col_model": "Model", "col_premium": "Prim (CHF/ay)",
-        "chart_insurer": "Şirketlere göre prim (her şirketin en ucuz teklifi)", "chart_trend": "Yıllara göre trend (ortalama ve aralık)",
+        "chart_insurer": "Şirketlere göre prim (her şirketin en ucuz teklifi)", "chart_trend": "Standart modelin yıllık trendi (ortalama ve aralık)",
         "chart_fr": "Franchise etkisi (ortalama prim)", "mean": "Ortalama", "range": "Min–maks",
         "x_year": "Prim yılı", "y_premium": "Aylık prim (CHF/ay)", "x_fr": "Franchise (CHF)",
         "calc": "Franchise tasarruf hesaplayıcı", "from": "Mevcut franchise", "to": "Karşılaştırılan franchise",
@@ -158,6 +158,7 @@ TX = {
             "- **Pas de collecte de données personnelles** dans ce tableau de bord."),
         "about_title": "À propos",
         "about_md": "Projet d'analyse de données ouvert. Code, notebooks et méthode : [GitHub]({gh}). Auteur : [eozkanch](https://github.com/eozkanch).",
+        "trend_note": "Seul le modèle standard est comparable sur toutes les années (l'OFSP a changé les catégories alternatives en 2027). Franchise et assureurs : selon vos filtres.",
         "first_load": "Le premier chargement peut prendre quelques secondes (hébergement gratuit).",
     },
     "tr": {
@@ -196,6 +197,7 @@ TX = {
             "- **Bu panel kişisel veri toplamaz.**"),
         "about_title": "Hakkında",
         "about_md": "Açık bir veri analizi projesi. Kod, notebook'lar ve yöntem: [GitHub]({gh}). Yazar: [eozkanch](https://github.com/eozkanch).",
+        "trend_note": "Yalnızca standart model tüm yıllarda karşılaştırılabilir (BAG alternatif model kategorilerini 2027'de değiştirdi). Franchise ve şirketler: filtrelerinize göre.",
         "first_load": "İlk açılış birkaç saniye sürebilir (ücretsiz barındırma).",
     },
 }

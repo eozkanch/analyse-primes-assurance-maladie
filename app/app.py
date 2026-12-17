@@ -160,16 +160,18 @@ else:
     # ---- 3) yıllık trend
     with tab3:
         st.subheader(t["chart_trend"])
-        tr = base[flt & (base.franchise == fr)].groupby("yil").prim_chf_ay.agg(["mean", "min", "max"]).reset_index()
+        # Yıllar arası tutarlılık için yalnızca standart model (model sınıflandırması 2027'de değişti; standart tek ortak kategori)
+        tr = base[(base.model == "standart") & base.sirket.isin(secili_sirket) & (base.franchise == fr)].groupby("yil").prim_chf_ay.agg(["mean", "min", "max"]).reset_index()
         f2 = go.Figure()
-        f2.add_trace(go.Scatter(x=tr.yil, y=tr["max"], line=dict(width=0), showlegend=False, hoverinfo="skip"))
-        f2.add_trace(go.Scatter(x=tr.yil, y=tr["min"], fill="tonexty", line=dict(width=0), name=t["range"], fillcolor="rgba(91,124,153,.25)",
+        f2.add_trace(go.Scatter(x=tr.yil, y=tr["max"], mode="lines", line=dict(width=0), showlegend=False, hoverinfo="skip"))
+        f2.add_trace(go.Scatter(x=tr.yil, y=tr["min"], mode="lines", fill="tonexty", line=dict(width=0), name=t["range"], fillcolor="rgba(91,124,153,.25)",
                                 hovertemplate="min %{y:.1f}<extra></extra>"))
         f2.add_trace(go.Scatter(x=tr.yil, y=tr["mean"], mode="lines+markers", name=t["mean"], line=dict(color=U.ACCENT, width=3),
                                 hovertemplate="%{x}: %{y:.1f} " + t["hover_premium"] + "<extra></extra>"))
         f2.update_layout(**PLOT, xaxis=dict(title=t["x_year"], dtick=1), yaxis=dict(title=t["y_premium"]), height=420,
                          legend=dict(orientation="h", y=-0.2))
         st.plotly_chart(f2, width="stretch")
+        st.caption(t["trend_note"])
         if len(tr) >= 2:
             a, b = tr["mean"].iloc[0], tr["mean"].iloc[-1]
             st.markdown(t["c_trend"].format(a=U.chf(a), b=U.chf(b), y0=int(tr.yil.iloc[0]), y1=int(tr.yil.iloc[-1]), p=(b / a - 1) * 100))

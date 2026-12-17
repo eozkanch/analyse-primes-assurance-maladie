@@ -11,9 +11,9 @@ karşılaştıran, yıllar içindeki değişimi gösteren bir veri analizi proje
 
 ## Önizleme
 
-| Genel görünüm (FR) | Yıllık trend (TR) |
+| Genel görünüm (FR) | Şirketler (TR) |
 |---|---|
-| ![Genel görünüm](outputs/screenshots/panel_fr_vue_ensemble.png) | ![Yıllık trend](outputs/screenshots/panel_tr_trend.png) |
+| ![Genel görünüm](outputs/screenshots/panel_fr_vue_ensemble.png) | ![Şirketler](outputs/screenshots/panel_tr_sirketler.png) |
 | ![Franchise ve hesaplayıcı](outputs/screenshots/panel_fr_franchise.png) | ![Mobil](outputs/screenshots/panel_fr_mobile.png) |
 
 *Ücretsiz barındırma: uygulama uykudaysa ilk açılış birkaç saniye sürebilir.*
