@@ -30,7 +30,8 @@ Aksi belirtilmedikçe: **yetişkin (26+), kaza kapsamı dahil, aylık prim (CHF/
    Assura-Basis'in "QualiMed" (flex) tarifesi: 611,7 CHF/ay.
 4. **Primler 2019–2027'de yaklaşık %21 arttı** (standart model ort. 642 → 778 CHF/ay). En büyük sıçramalar 2024 (+%6,6) ve 2025 (+%5,0); 2027 artışı +%1,9.
    Şirket sayısı aynı dönemde 36'dan 21'e düştü (birleşme/çekilme).
-5. **Yaş sınıfı:** genç yetişkin (19–25) primi yetişkinin ≈%76'sı (592 CHF/ay); çocuk primi ≈%18'i (143 CHF/ay ortalama).
+5. **Yaş sınıfı:** genç yetişkin (19–25) primi yetişkinin ≈%76'sı (592 CHF/ay). Çocuk için (indirimsiz "K1" primi) franchise 300'de ≈175 CHF/ay (≈%22), çocuğun kendi standart franchise'ı olan 0 CHF'de ≈192 CHF/ay (≈%25).
+6. **Ağırlıklandırma:** Cenevre'deki sigortalı sayısına göre (BAG, 2025) ağırlıklı ortalama prim (standart, franchise 300) **762 CHF/ay**; eşit ağırlıkla 778 CHF/ay. Assura-Basis, Mutuel, Helsana ve CSS birlikte sigortalıların ≈%79'unu kapsıyor.
 
 ## Grafikler
 
@@ -48,15 +49,18 @@ Aksi belirtilmedikçe: **yetişkin (26+), kaza kapsamı dahil, aylık prim (CHF/
 - Prim sübvansiyonları (prim indirimi), şirket kampanyaları ve **tamamlayıcı sigortalar (LCA/VVG) kapsam dışı**.
 - Başabaş analizi basitleştirilmiştir (yetişkin, %10 katılım payı, 700 CHF tavan varsayımı; doğum, hastane günlük ücreti vb. dikkate alınmadı).
 - **Model sınıflandırması 2027'de değişti** (HMO/HAM/DIV → PRAXIS/FLEX/TEL_DIG); 2027 ile önceki yıllar model bazında birebir kıyaslanamaz.
-- Şirketler eşit ağırlıkla sayıldı (müşteri sayısı ağırlığı yok). Bazı eski şirketlerin adı, BAG'ın 2024 listesinde olmadığı için `BAG-<numara>` olarak kaldı.
+- Aksi belirtilmedikçe şirketler eşit ağırlıkla sayıldı; müşteri sayısına göre ağırlıklı sonuç ayrıca verildi (bulgu 6).
 - KPT'nin standart tarifesinde 2027 dosyasında 2000 CHF franchise seçeneği yok (ham veride de yok).
-- Şirket adları BAG'ın 01.10.2024 tarihli listesinden alındı.
+- Şirket adları BAG'ın 01.10.2024 ve (artık olmayan şirketler için) 01.01.2021 listelerinden alındı.
+- **Çocuk alt grupları** (BAG `Tarife.csv`): K1 = indirimsiz prim; K3 = 3. çocuktan itibaren indirim; K4/K5 = tüm çocuklara 2./3. çocuktan itibaren indirim. Karşılaştırmada yalnızca K1 kullanıldı.
+- **2026 → 2027 model eşlemesi** (aynı şirketin aynı adlı 49 tarifesi): HMO → praxis (8'in 7'si); aile doktoru → praxis (24'ün 16'sı), flex (7); diğer → telmed/dijital (17'nin 14'ü), flex (3). Eşleme yaklaşıktır.
+- **Katılım payı** (%10, yıllık tavan yetişkin 700 / çocuk 350 CHF) BAG sitesinden doğrulandı.
 
 ## Veri kaynağı ve lisans
 
 - **BAG/OFSP (Federal Halk Sağlığı Dairesi)**, "Krankenversicherungsprämien / Primes de l'assurance-maladie", opendata.swiss:
   <https://opendata.swiss/de/dataset/health-insurance-premiums> · [priminfo.admin.ch](https://www.priminfo.admin.ch)
-- Şirket adları: BAG, *Verzeichnis der zugelassenen Krankenversicherer* (01.10.2024).
+- Şirket adları: BAG, *Verzeichnis der zugelassenen Krankenversicherer* (01.10.2024; kapanmış şirketler için 01.01.2021).
 - **Lisans notu:** opendata.swiss katalog kaydında bu veri seti için lisans alanı boş. Kaynak (BAG/OFSP) her yerde belirtilmiştir.
   Yeniden dağıtım için opendata.swiss/BAG kullanım koşullarını kontrol edin. Bu nedenle ham CSV dosyaları depoya konmadı (`data/raw/*/Praemien_CH.csv`
   `.gitignore`'da); `src/indir.py` ile indirilir. Temizlenmiş Cenevre verisi `data/processed/ge_primler.csv` içindedir.
@@ -73,7 +77,12 @@ jupyter lab                  # notebooks/ içindeki 01, 02, 03'ü sırayla çal�
 # Fransızca grafikler: NB_LANG=fr jupyter nbconvert --to notebook --execute --output-dir /tmp notebooks/03_analiz_gorsellestirme.ipynb
 ```
 
-`src/temizle.py` şirket adlarını `data/raw/liste_assureurs_2024-10-01.pdf` dosyasından okur (depoda mevcut).
+`src/temizle.py` şirket adlarını `data/raw/` altındaki BAG liste PDF'lerinden okur (depoda mevcut).
+
+```bash
+streamlit run app/app.py     # etkileşimli panel (FR/TR)
+python -m pytest tests       # temizleme testleri
+```
 
 ## Yapı
 
@@ -84,6 +93,8 @@ jupyter lab                  # notebooks/ içindeki 01, 02, 03'ü sırayla çal�
 ├── data/
 │   ├── raw/          # ham dosyalar (büyük CSV'ler git'te yok, src/indir.py ile gelir)
 │   └── processed/    # ge_primler.csv (temiz veri)
+├── app/              # Streamlit paneli (app.py, utils.py)
+├── tests/            # pytest testleri
 ├── notebooks/
 │   ├── 01_veri_inceleme.ipynb
 │   ├── 02_temizleme.ipynb

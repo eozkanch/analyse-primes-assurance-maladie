@@ -72,14 +72,25 @@ def temizle_yil(yil: int, kanton: str = "GE") -> pd.DataFrame:
     return out
 
 
-def sirket_adlari() -> pd.DataFrame:
-    """BAG'ın resmi listesinden (PDF) BAG numarası -> şirket adı."""
+LISTELER = ["liste_assureurs_2024-10-01.pdf", "liste_assureurs_2021-01-01.pdf"]  # yeniden eskiye
+
+
+def _listeden_oku(pdf: Path) -> pd.DataFrame:
     from pypdf import PdfReader
 
-    pdf = RAW / "liste_assureurs_2024-10-01.pdf"
-    metin = PdfReader(pdf).pages[1].extract_text()
+    metin = "\n".join(p.extract_text() for p in PdfReader(pdf).pages[:3])
     satirlar = re.findall(r"^(\d+) (?:x )?(.+?) \d{4} .+$", metin, flags=re.M)
     return pd.DataFrame(satirlar, columns=["sirket_no", "sirket"]).astype({"sirket_no": int})
+
+
+def sirket_adlari() -> pd.DataFrame:
+    """BAG'ın resmi listelerinden (PDF) BAG numarası -> şirket adı.
+
+    Önce 2024 listesi, bulunamayanlar için 2021 listesi (artık çekilmiş/birleşmiş şirketler).
+    """
+    tum = pd.concat([_listeden_oku(RAW / ad) for ad in LISTELER], ignore_index=True)
+    tum["sirket"] = tum["sirket"].str.strip()
+    return tum.drop_duplicates("sirket_no", keep="first")
 
 
 def hepsini_olustur() -> pd.DataFrame:

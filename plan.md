@@ -31,7 +31,7 @@ Cenevre'de sağlık sigortası primi karşılaştırması/   (GitHub: analyse-pr
 ├── README.md            # Fransızca
 ├── README.tr.md         # Türkçe
 ├── plan.md              # bu dosya (yalnızca Türkçe)
-├── requirements.txt
+├── requirements.txt     # doğrudan bağımlılıklar (requirements.lock.txt = tam kilit)
 ├── .gitignore
 ├── data/
 │   ├── raw/             # ham dosyalar (büyük CSV'ler git'te yok, src/indir.py ile iner)
@@ -47,7 +47,8 @@ Cenevre'de sağlık sigortası primi karşılaştırması/   (GitHub: analyse-pr
 ├── outputs/
 │   └── figures/         # Türkçe grafikler
 │       └── fr/          # Fransızca grafikler
-└── app/                 # Aşama 2: Streamlit paneli (henüz yok)
+├── app/                 # Aşama 2: Streamlit paneli (app.py, utils.py)
+└── tests/               # pytest testleri
 ```
 
 ## 3. Yapılacaklar
@@ -114,22 +115,22 @@ Cenevre'de sağlık sigortası primi karşılaştırması/   (GitHub: analyse-pr
 - [x] README'yi iki dilde yaz (`README.md` Fransızca, `README.tr.md` Türkçe, üstte dil geçiş bağlantısı)
 - [x] Grafikleri Fransızca da üret (`outputs/figures/fr/`)
 - [x] Notebook 03'e dil seçeneği ekle (`NB_LANG=fr`, etiketler `src/etiketler.py` içinde; tek kod, çift bakım yok)
-- [ ] Notebook açıklama metinlerinin Fransızca sürümünü ekle (veya her notebook'a kısa FR özet)
+- [x] Notebook açıklama metinlerinin Fransızca sürümünü ekle (veya her notebook'a kısa FR özet)
 - [ ] Depo açıklamasını (About) Fransızca ve Türkçe yaz
 
 ### H3. Bilinen eksikler ve iyileştirmeler
 - [ ] Kod için lisans seç ve `LICENSE` dosyası ekle (veri lisansı ayrı; README'de belirtildi)
-- [ ] `requirements.txt` çok uzun (111 satır, `pip freeze`). Sadece doğrudan bağımlılıkları içeren sade bir dosya yap
-- [ ] `src/temizle.py` için küçük testler (model eşleme, franchise ayrıştırma, mükerrer kontrolü)
-- [ ] Adı bulunamayan eski şirketleri (BAG-xxx) güncel BAG listesiyle eşle (2026 listesi otomatik indirmede engellendi, elle indir)
-- [ ] Şirketleri müşteri sayısına göre ağırlıklandır (`Versichertenbestand_CH.csv`), ağırlıklı ve ağırlıksız ortalamayı karşılaştır
-- [ ] Çocuk alt gruplarının (K1–K5) anlamını BAG kaynağından doğrula ve README'ye yaz
-- [ ] Başabaş analizindeki yasal varsayımları (katılım payı %10, tavan yetişkin 700 / çocuk 350 CHF) resmi kaynaktan doğrula
-- [ ] 2027 model sınıflandırması ile eski sınıflandırma arasında bir eşleme tablosu hazırla (ör. PRAXIS ≈ HMO + aile doktoru) ve sınırlamalarını yaz
-- [ ] Notebook çıktılarını temizleyip yeniden çalıştır (git diff'i küçültmek için isteğe bağlı: `nbstripout`)
+- [x] `requirements.txt` çok uzun (111 satır, `pip freeze`). Sadece doğrudan bağımlılıkları içeren sade bir dosya yap
+- [x] `src/temizle.py` için küçük testler (model eşleme, franchise ayrıştırma, mükerrer kontrolü)
+- [x] Adı bulunamayan eski şirketleri (BAG-xxx) güncel BAG listesiyle eşle (2026 listesi otomatik indirmede engellendi, elle indir)
+- [x] Şirketleri müşteri sayısına göre ağırlıklandır (`Versichertenbestand_CH.csv`), ağırlıklı ve ağırlıksız ortalamayı karşılaştır
+- [x] Çocuk alt gruplarının (K1–K5) anlamını BAG kaynağından doğrula ve README'ye yaz
+- [x] Başabaş analizindeki yasal varsayımları (katılım payı %10, tavan yetişkin 700 / çocuk 350 CHF) resmi kaynaktan doğrula
+- [x] 2027 model sınıflandırması ile eski sınıflandırma arasında bir eşleme tablosu hazırla (ör. PRAXIS ≈ HMO + aile doktoru) ve sınırlamalarını yaz
+- [x] Notebook çıktılarını temizleyip yeniden çalıştır (karar: çıktılar GitHub'da görünsün diye notebook'larda bırakıldı, `nbstripout` kullanılmadı)
 
 ### I. Genişletme (isteğe bağlı)
-- [ ] Streamlit paneli: kullanıcı yaş ve franchise seçer, ortalama primleri görür
+- [x] Streamlit paneli: kullanıcı yaş ve franchise seçer, ortalama primleri görür (`app/app.py`, yerelde çalışıyor)
 - [ ] Başka kantonlarla karşılaştırma (GE, VD, ZH)
 - [ ] Kira fiyatları projesini ikinci portföy projesi yap
 
@@ -164,47 +165,47 @@ Cenevre'de sağlık sigortası primi karşılaştırması/   (GitHub: analyse-pr
 ### J. Hazırlık
 - [x] Aşama 1'in son halini `main` dalına commit'le (çalışan bir temel olsun)
 - [ ] Yeni dal aç: `git checkout -b panel`
-- [ ] `streamlit` ve `plotly` kütüphanelerini kur, `requirements.txt` dosyasını güncelle
-- [ ] Klasöre `app/` ekle: `app/app.py` (ana dosya) ve gerekirse `app/utils.py`
+- [x] `streamlit` ve `plotly` kütüphanelerini kur, `requirements.txt` dosyasını güncelle
+- [x] Klasöre `app/` ekle: `app/app.py` (ana dosya) ve gerekirse `app/utils.py`
 
 ### K. Veriyi panele hazırla
-- [ ] Mevcut `data/processed/ge_primler.csv` (46.668 satır, ≈5 MB) panel için yeterince küçük; gerekirse `.parquet` sürümü üret
-- [ ] Sadece panelde gereken sütunları tut (yıl, şirket, yaş sınıfı, kaza dahil, franchise, model, model sınıflandırması, tarife adı, prim)
-- [ ] Dosya boyutunu kontrol et (GitHub için 100 MB sınırının çok altında olsun)
-- [ ] Veri okumayı `@st.cache_data` ile önbelleğe al (panel hızlı açılsın)
+- [x] Mevcut `data/processed/ge_primler.csv` (46.668 satır, ≈5 MB) panel için yeterince küçük, `.parquet` gerekmedi
+- [x] Sadece panelde gereken sütunları tut (yıl, şirket, yaş sınıfı, kaza dahil, franchise, model, model sınıflandırması, tarife adı, prim)
+- [x] Dosya boyutunu kontrol et (GitHub için 100 MB sınırının çok altında olsun)
+- [x] Veri okumayı `@st.cache_data` ile önbelleğe al (panel hızlı açılsın)
 
 ### L. Panel arayüzü
-- [ ] Başlık ve kısa açıklama (Fransızca ve Türkçe, dil seçici ile)
-- [ ] Kenar çubuğu (sidebar) filtreleri:
-  - [ ] Yıl
-  - [ ] Yaş sınıfı (yetişkin, genç yetişkin, çocuk)
-  - [ ] Kaza kapsamı (dahil / hariç)
-  - [ ] Franchise (yaş sınıfına göre seçenekler değişir: çocuk 0–600, yetişkin 300–2500)
-  - [ ] Model (2019–2026: standart, HMO, aile doktoru, diğer · 2027: standart, praxis, flex, telmed/dijital; sınıflandırma değişikliğini panelde açıkla)
-  - [ ] Şirket (çoklu seçim)
-- [ ] Ana alan: filtreye göre güncellenen tablo (en ucuzdan pahalıya)
-- [ ] Özet kutuları: en ucuz teklif, ortalama prim, en pahalı teklif
-- [ ] Plotly grafikleri:
-  - [ ] Şirketlere göre prim (çubuk)
-  - [ ] Yıllara göre trend (çizgi)
-  - [ ] Franchise etkisi
-- [ ] "Franchise tasarruf hesaplayıcı": kullanıcı franchise seçer, yıllık prim farkını ve başabaş harcamasını görür (varsayımlar görünür olsun)
-- [ ] Tablo verisini CSV olarak indirme düğmesi (isteğe bağlı)
+- [x] Başlık ve kısa açıklama (Fransızca ve Türkçe, dil seçici ile)
+- [x] Kenar çubuğu (sidebar) filtreleri:
+  - [x] Yıl
+  - [x] Yaş sınıfı (yetişkin, genç yetişkin, çocuk)
+  - [x] Kaza kapsamı (dahil / hariç)
+  - [x] Franchise (yaş sınıfına göre seçenekler değişir: çocuk 0–600, yetişkin 300–2500)
+  - [x] Model (2019–2026: standart, HMO, aile doktoru, diğer · 2027: standart, praxis, flex, telmed/dijital; sınıflandırma değişikliğini panelde açıkla)
+  - [x] Şirket (çoklu seçim)
+- [x] Ana alan: filtreye göre güncellenen tablo (en ucuzdan pahalıya)
+- [x] Özet kutuları: en ucuz teklif, ortalama prim, en pahalı teklif
+- [x] Plotly grafikleri:
+  - [x] Şirketlere göre prim (çubuk)
+  - [x] Yıllara göre trend (çizgi)
+  - [x] Franchise etkisi
+- [x] "Franchise tasarruf hesaplayıcı": kullanıcı franchise seçer, yıllık prim farkını ve başabaş harcamasını görür (varsayımlar görünür olsun)
+- [x] Tablo verisini CSV olarak indirme düğmesi (isteğe bağlı)
 
 ### M. Sorumluluk ve güven
-- [ ] Sayfanın altına açık uyarı ekle (FR + TR): "Bu panel bir veri analizi çalışmasıdır, sigorta tavsiyesi veya resmi karşılaştırma aracı değildir. Güncel primler için priminfo.admin.ch'e bakın."
-- [ ] Veri kaynağı ve lisansı (OFSP/BAG, opendata.swiss) panelde belirt
-- [ ] Verinin hangi yıllara ait olduğunu ve son güncelleme tarihini göster
+- [x] Sayfanın altına açık uyarı ekle (FR + TR): "Bu panel bir veri analizi çalışmasıdır, sigorta tavsiyesi veya resmi karşılaştırma aracı değildir. Güncel primler için priminfo.admin.ch'e bakın."
+- [x] Veri kaynağı ve lisansı (OFSP/BAG, opendata.swiss) panelde belirt
+- [x] Verinin hangi yıllara ait olduğunu ve son güncelleme tarihini göster
 
 ### N. Test
-- [ ] Yerelde çalıştır: `streamlit run app/app.py`
-- [ ] Tüm filtre kombinasyonlarını dene (boş sonuç çıkarsa "veri yok" mesajı göster)
-- [ ] Mobil ekran görünümünü kontrol et
-- [ ] Her iki dilde de metin, grafik başlığı ve uyarıların tam çevrildiğini kontrol et
-- [ ] Hata ve uyarıları temizle (terminal çıktısına bak)
+- [x] Yerelde çalıştır: `streamlit run app/app.py`
+- [x] Tüm filtre kombinasyonlarını dene (boş sonuç çıkarsa "veri yok" mesajı göster)
+- [ ] Mobil ekran görünümünü kontrol et (Streamlit duyarlı arayüz kullanıyor; gerçek telefonda henüz denenmedi)
+- [x] Her iki dilde de metin, grafik başlığı ve uyarıların tam çevrildiğini kontrol et
+- [x] Hata ve uyarıları temizle (terminal çıktısına bak)
 
 ### O. Yayınlama (ücretsiz)
-- [ ] `requirements.txt` içinde panelin tüm bağımlılıkları olduğunu doğrula
+- [x] `requirements.txt` içinde panelin tüm bağımlılıkları olduğunu doğrula
 - [ ] `panel` dalını `main`'e birleştir ve GitHub'a gönder
 - [ ] share.streamlit.io (Streamlit Community Cloud) hesabını GitHub ile bağla
 - [ ] Depoyu, dalı (`main`) ve ana dosyayı (`app/app.py`) seçip yayınla
