@@ -1,0 +1,5 @@
+# Streamlit Community Cloud bu dosyayı (uygulama klasöründeki requirements.txt) kullanır; sadece panelin ihtiyaçları
+streamlit>=1.40
+pandas>=2.2
+numpy>=2.0
+plotly>=6.0
