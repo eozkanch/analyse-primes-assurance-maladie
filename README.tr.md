@@ -7,6 +7,8 @@ karşılaştıran, yıllar içindeki değişimi gösteren bir veri analizi proje
 
 > **Bu proje bir analiz çalışmasıdır, finansal veya sigorta tavsiyesi değildir.**
 
+**🔗 Etkileşimli panel (FR/TR): <https://analyse-primes-assurance-maladie.streamlit.app/>**
+
 ## Sorular
 
 1. Şirketler arasında ne kadar fark var?

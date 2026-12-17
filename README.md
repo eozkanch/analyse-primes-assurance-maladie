@@ -7,6 +7,8 @@ selon l'assureur, la franchise, le modèle et la classe d'âge, et montrant leur
 
 > **Ce projet est une analyse, pas un conseil financier ou en assurance.**
 
+**🔗 Tableau de bord interactif (FR/TR) : <https://analyse-primes-assurance-maladie.streamlit.app/>**
+
 ## Questions
 
 1. Quelle est la différence entre les assureurs ?

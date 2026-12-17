@@ -164,7 +164,7 @@ Cenevre'de sağlık sigortası primi karşılaştırması/   (GitHub: analyse-pr
 
 ### J. Hazırlık
 - [x] Aşama 1'in son halini `main` dalına commit'le (çalışan bir temel olsun)
-- [ ] Yeni dal aç: `git checkout -b panel`
+- [x] Yeni dal aç: `git checkout -b panel` (atlandı: doğrudan `main`'de çalışıldı)
 - [x] `streamlit` ve `plotly` kütüphanelerini kur, `requirements.txt` dosyasını güncelle
 - [x] Klasöre `app/` ekle: `app/app.py` (ana dosya) ve gerekirse `app/utils.py`
 
@@ -206,13 +206,14 @@ Cenevre'de sağlık sigortası primi karşılaştırması/   (GitHub: analyse-pr
 
 ### O. Yayınlama (ücretsiz)
 - [x] `requirements.txt` içinde panelin tüm bağımlılıkları olduğunu doğrula
-- [ ] `panel` dalını `main`'e birleştir ve GitHub'a gönder
-- [ ] share.streamlit.io (Streamlit Community Cloud) hesabını GitHub ile bağla
-- [ ] Depoyu, dalı (`main`) ve ana dosyayı (`app/app.py`) seçip yayınla
-- [ ] Canlı bağlantıyı test et (başka tarayıcı ve telefondan)
+- [x] `panel` dalını `main`'e birleştir ve GitHub'a gönder (ayrı dal açılmadı, doğrudan `main`'e gönderildi)
+- [x] share.streamlit.io (Streamlit Community Cloud) hesabını GitHub ile bağla
+- [x] Depoyu, dalı (`main`) ve ana dosyayı (`app/app.py`) seçip yayınla
+- [ ] Canlı bağlantıyı test et (başka tarayıcı ve telefondan): giriş istemeden açıldığı doğrulandı; panel içeriği ve telefon görünümü sizin kontrolünüzde
 
 ### P. Cilalama ve paylaşım
-- [ ] README'ye canlı panel bağlantısı ve ekran görüntüsü ekle
+- [x] README'ye canlı panel bağlantısı ekle (iki README'de)
+- [ ] README'ye panel ekran görüntüsü ekle (görüntüyü sizin almanız gerek, ben tarayıcıyı açamıyorum)
 - [ ] GitHub depo sayfasında "Website" alanına panel linkini yaz
 - [ ] LinkedIn'de kısa bir paylaşım yaz ve CV/profile projeyi ekle
 - [ ] Küçük bir demo GIF/ekran görüntüsü kaydet (isteğe bağlı)
