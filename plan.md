@@ -1,0 +1,125 @@
+# Cenevre Sağlık Sigortası Primi Karşılaştırması: Yapılacaklar
+
+> Amaç: Cenevre'de (kanton GE) temel sağlık sigortası (LAMal/KVG) primlerini
+> şirket, franchise, yaş grubu ve model bazında analiz etmek; yıllar içindeki
+> değişimi göstermek; sonucu GitHub'da portföy projesi olarak yayınlamak.
+>
+> **Not:** Bu proje bir analiz çalışmasıdır, finansal veya sigorta tavsiyesi değildir.
+
+---
+
+## 1. Teknolojiler
+
+| Alan | Araç | Neden |
+|---|---|---|
+| Dil | **Python 3.11+** | Veri analizinde standart |
+| Veri işleme | **pandas** | Tablo temizleme ve gruplama |
+| Görselleştirme | **matplotlib**, **seaborn** veya **plotly** | Grafikler (plotly etkileşimli) |
+| Ortam | **Jupyter Notebook** (VS Code veya JupyterLab) | Adım adım analiz ve anlatım |
+| Sürüm kontrolü | **Git + GitHub** | Portföy olarak yayınlama |
+| Paket yönetimi | **venv** + `requirements.txt` | Tekrarlanabilir kurulum |
+| (İsteğe bağlı) Panel | **Streamlit** | Etkileşimli web arayüzü |
+| (İsteğe bağlı) Harita | **geopandas / folium** | Bölge (prime region) haritası |
+
+## 2. Klasör yapısı
+
+```
+geneve-saglik-sigortasi/
+├── README.md
+├── PLAN.md
+├── requirements.txt
+├── .gitignore
+├── data/
+│   ├── raw/          # indirilen ham dosyalar (değiştirme)
+│   └── processed/    # temizlenmiş veri
+├── notebooks/
+│   ├── 01_veri_inceleme.ipynb
+│   ├── 02_temizleme.ipynb
+│   └── 03_analiz_gorsellestirme.ipynb
+├── src/
+│   └── temizle.py    # tekrar kullanılan fonksiyonlar
+└── outputs/
+    └── figures/      # kaydedilen grafikler (README'de kullanılacak)
+```
+
+## 3. Yapılacaklar
+
+### A. Hazırlık
+- [x] Python kurulumunu kontrol et (`python3 --version`)
+- [x] Sanal ortam oluştur (`python3 -m venv .venv`) ve aktive et
+- [x] Kütüphaneleri kur: `pandas matplotlib seaborn plotly jupyter openpyxl requests`
+- [x] `requirements.txt` oluştur (`pip freeze > requirements.txt`)
+- [x] `git init` yap, `.gitignore` ekle (`.venv/`, `.ipynb_checkpoints/`, `__pycache__/`)
+- [ ] GitHub'da boş bir depo (repo) aç
+
+### B. Veri toplama
+- [x] Kaynağı bul: opendata.swiss içinde "Krankenversicherungsprämien / Primes de l'assurance-maladie" ve priminfo.admin.ch (BAG/OFSP)
+- [x] Veri setinin **lisansını ve kaynak gösterme şartını** kontrol et, README'ye yaz
+- [x] Birkaç yılın dosyasını indir (örn. son 5–8 yıl) ve `data/raw/` altına koy
+- [x] Veri sözlüğünü (sütun açıklamaları) oku, kendi notlarına yaz
+- [x] İndirmeyi otomatikleştirmek istersen `requests` ile basit bir script yaz (isteğe bağlı)
+
+### C. Veri inceleme
+- [x] Dosyayı pandas ile aç, `head()`, `info()`, `describe()` çıktılarına bak
+- [x] Sütunları anla: kanton, bölge, sigorta şirketi, yaş sınıfı, franchise, model, kaza kapsamı, prim
+- [x] Eksik ve tutarsız değerleri listele
+- [x] Yıllar arasında sütun adı/format farkı var mı kontrol et
+
+### D. Temizleme
+- [x] Sadece **Cenevre (GE)** satırlarını filtrele
+- [x] Sütun adlarını sadeleştir (küçük harf, alt çizgi, Türkçe veya İngilizce tutarlı)
+- [x] Veri tiplerini düzelt (prim: sayısal, yıl: tamsayı)
+- [x] Yıl bilgisini ekle ve yılları tek tabloda birleştir
+- [x] Yaş sınıflarını anlamlı etiketlere çevir (yetişkin, genç yetişkin, çocuk)
+- [x] Temiz veriyi `data/processed/` altına CSV olarak kaydet
+
+### E. Analiz soruları
+- [x] Şirketlere göre ortalama aylık prim (yetişkin, franchise 300 CHF ve 2500 CHF)
+- [x] Franchise artınca prim ne kadar düşüyor? (yıllık tasarruf hesabı)
+- [x] Model farkı: standart, HMO, aile doktoru (HAM/Médecin de famille) modelleri arasında fark
+- [x] En ucuz 5 ve en pahalı 5 teklif
+- [x] Yıllara göre prim değişimi (yüzde artış, şirket bazlı)
+- [x] Yaş sınıfları arası fark
+- [x] (İsteğe bağlı) Franchise başabaş analizi: yıllık sağlık harcaması hangi seviyedeyse hangi franchise daha avantajlı?
+
+### F. Görselleştirme
+- [x] Çubuk grafik: şirketlere göre ortalama prim
+- [x] Çizgi grafik: yıllara göre prim trendi
+- [x] Franchise etkisi grafiği
+- [x] Isı haritası (şirket × franchise)
+- [x] Grafikleri `outputs/figures/` altına PNG olarak kaydet
+- [x] Renk ve başlıklar tutarlı, eksenler etiketli, birimler (CHF/ay) yazılı
+
+### G. Yorum ve sınırlamalar
+- [x] 3–5 maddelik ana bulgu özeti yaz
+- [x] Sınırlamaları yaz: sadece liste fiyatları, kişisel sağlık durumu ve gerçek harcama yok, indirimler ve tamamlayıcı sigorta kapsam dışı
+- [x] "Bu bir analiz, tavsiye değildir" notunu ekle
+
+### H. GitHub ve sunum
+- [x] README.md yaz: soru, veri kaynağı, yöntem, ana grafikler, bulgular, kurulum ve çalıştırma adımları
+- [x] Notebook'ları baştan sona çalıştırıp hatasız olduğunu doğrula
+- [ ] İlk commit ve `git push`
+- [ ] Depo açıklaması ve etiketler (topics): `data-analysis`, `python`, `switzerland`, `open-data`
+- [ ] LinkedIn'de kısa bir paylaşım ve CV'ye proje linki ekle
+
+### I. Genişletme (isteğe bağlı)
+- [ ] Streamlit paneli: kullanıcı yaş ve franchise seçer, ortalama primleri görür
+- [ ] Başka kantonlarla karşılaştırma (GE, VD, ZH)
+- [ ] Kira fiyatları projesini ikinci portföy projesi yap
+
+---
+
+## 4. Tahmini süre
+| Aşama | Süre |
+|---|---|
+| Hazırlık + veri toplama | 2–3 saat |
+| İnceleme + temizleme | 3–5 saat |
+| Analiz + grafikler | 4–6 saat |
+| README + GitHub | 2–3 saat |
+| **Toplam** | **~1–2 hafta sonu** |
+
+## 5. Kaynaklar
+- opendata.swiss (arama: Krankenversicherungsprämien)
+- priminfo.admin.ch (BAG/OFSP prim bilgisi)
+- BFS/OFS: bfs.admin.ch
+- pandas dokümantasyonu: pandas.pydata.org
